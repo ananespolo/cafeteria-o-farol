@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js?v=7" defer></script>
@@ -110,21 +110,16 @@
           <img src="assets/img/logo/logo-vertical-positivo.svg" alt="Cafeteria O Farol" width="265" height="227">
         </h1>
         <p class="hero__assinatura">Sempre uma luz acesa.</p>
-        <p class="hero__texto">Cafeteria e confeitaria no centro de Guaratuba.</p>
         <div class="hero__acoes">
           <a class="btn" href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Pedir pelo WhatsApp <span class="seta" aria-hidden="true">↗</span></a>
           <a class="hero__link" href="cardapio/" data-cardapio>Ver cardápio</a>
         </div>
-        <!-- O essencial logo na abertura: se está aberto, o horário e o endereço -->
-        <div class="hero__info">
-          <p class="status hero__status" data-status role="status">
-            <span class="status__luz" aria-hidden="true"></span><span data-status-texto>Segunda a sábado, das 8h às 19h</span>
-          </p>
-          <p class="hero__local">
-            <a href="#visite"><svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.7V8l2.3 1.5"/></svg>Seg. a sáb., 8h às 19h</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Cap.%20Jo%C3%A3o%20Pedro%2C%20158%20-%20Centro%2C%20Guaratuba%20-%20PR" target="_blank" rel="noopener"><svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5s4.8-4.2 4.8-8A4.8 4.8 0 0 0 3.2 6.5c0 3.8 4.8 8 4.8 8Z"/><circle cx="8" cy="6.5" r="1.7"/></svg>R. Cap. João Pedro, 158 · Centro</a>
-          </p>
-        </div>
+        <!-- O essencial numa linha só: se está aberto agora com o horário, e o endereço.
+             "Aberto agora" / "Fechado agora" vem do main.js; sem JavaScript, aparece só o horário. -->
+        <p class="hero__info">
+          <a class="hero__item" href="#visite" data-status data-status-curto><span class="status__luz" aria-hidden="true"></span><span><span class="hero__agora" data-status-texto></span>Seg. a sáb., 8h às 19h</span></a>
+          <a class="hero__item" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Cap.%20Jo%C3%A3o%20Pedro%2C%20158%20-%20Centro%2C%20Guaratuba%20-%20PR" target="_blank" rel="noopener"><svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5s4.8-4.2 4.8-8A4.8 4.8 0 0 0 3.2 6.5c0 3.8 4.8 8 4.8 8Z"/><circle cx="8" cy="6.5" r="1.7"/></svg>R. Cap. João Pedro, 158 · Centro</a>
+        </p>
       </div>
     </section>
 

@@ -221,8 +221,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .hero__logo { margin: 0 0 calc(var(--logo-w) * .16); }
 .hero__logo img { width: var(--logo-w); }
 .hero__assinatura { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.7rem, 1.25rem + 1.5vw, 2.4rem); line-height: 1.2; letter-spacing: -.015em; }
-.hero__texto { max-width: 60ch; margin: 10px auto 24px; color: var(--texto-suave); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); text-wrap: balance; }
-.hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; }
+.hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; margin-top: 28px; }
 /* Um botão só (o pedido); "Ver cardápio" é um link simples, para não disputar com o logo */
 .hero__link {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 .4em;
@@ -231,16 +230,16 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
   transition: text-decoration-color .2s var(--ease);
 }
 .hero__link:hover { text-decoration-color: var(--luz); }
-/* O essencial na abertura: se está aberto agora, o horário e o endereço */
-.hero__info { display: grid; justify-items: center; gap: 8px; margin-top: 16px; }
-.hero__info .status { font-size: 1rem; text-wrap: balance; }
-.hero__local { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; font-size: 1rem; font-weight: 600; line-height: 1.4; }
-.hero__local a {
-  display: inline-flex; align-items: center; gap: 7px;
+/* O essencial numa linha só: se está aberto agora com o horário, e o endereço */
+.hero__info { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 22px; font-size: 1rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.hero__item {
+  display: inline-flex; align-items: center; gap: 9px;
   text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: rgba(14, 34, 56, .25);
   transition: text-decoration-color .2s var(--ease);
 }
-.hero__local a:hover { text-decoration-color: var(--luz); }
+.hero__item:hover { text-decoration-color: var(--luz); }
+.hero__agora { font-weight: 700; }
+.hero__agora:not(:empty)::after { content: " · "; font-weight: 600; }
 .icone { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Seções ---------- */
@@ -622,8 +621,8 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 @media (max-height: 760px) {
   .hero { padding-top: calc(var(--topo-h) + 8px); }
   .hero__logo { margin-bottom: calc(var(--logo-w) * .1); }
-  .hero__texto { margin-bottom: 18px; }
-  .hero__info { margin-top: 10px; }
+  .hero__acoes { margin-top: 20px; }
+  .hero__info { margin-top: 14px; }
 }
 @media (max-height: 760px) and (max-width: 560px) {
   /* No celular, enquanto o logo grande aparece, o topo tem só o botão Menu, à direita */
