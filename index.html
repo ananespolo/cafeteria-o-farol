@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Segurança: só rodam scripts do próprio site (o script da classe "js", mais abaixo, entra pelo hash)
+       e só as fontes do Google vêm de fora. Para incluir algo externo, veja "Segurança" no README. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Cafeteria O Farol · Café e confeitaria em Guaratuba, PR</title>
   <meta name="description" content="Cafeteria O Farol, no centro de Guaratuba (PR): cafés especiais, doces artesanais, brunch e opções veganas. Seg. a sáb., 8h às 19h. Pedidos pelo WhatsApp.">
   <meta name="theme-color" content="#F5EEE2">
@@ -29,7 +32,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js?v=9" defer></script>
+  <script src="assets/js/main.js?v=10" defer></script>
 
   <script type="application/ld+json">
   {

@@ -10,11 +10,11 @@ O endereço antigo, `https://ananespolo.github.io/o-farol/`, leva para este. Que
 
 O que muda com frequência fica em `assets/js/config.js`:
 
-- `cardapioUrl`: link do cardápio. Enquanto estiver vazio, os botões "Ver cardápio" levam a uma página de aviso ("O cardápio está saindo do forno").
+- `cardapioUrl`: link do cardápio, começando com `https://`. Enquanto estiver vazio, os botões "Ver cardápio" levam a uma página de aviso ("O cardápio está saindo do forno").
 - `diasAbertos`, `abre`, `fecha`: dias e horário de funcionamento (0 = domingo). Eles controlam o aviso "Aberto agora / Fechado agora", a luminária da fachada e o destaque do dia na tabela de horários.
 - `horaDoFarol`: início e fim do ritual da tarde, usados na contagem regressiva.
 - `mural`: fotos do Mural do Farol (veja "Mural do Farol", abaixo).
-- `avaliacaoUrl`: link para avaliar a cafeteria no Google. Enquanto estiver vazio, o link "Deixar uma avaliação no Google" não aparece no mural.
+- `avaliacaoUrl`: link para avaliar a cafeteria no Google, começando com `https://`. Enquanto estiver vazio, o link "Deixar uma avaliação no Google" não aparece no mural.
 
 Os horários também estão escritos no `index.html`: no início, na tabela de horários, no rodapé, na descrição para o Google e nos dados para o Google. Se mudarem, atualize os dois arquivos (procure por `19h` e `19:00`).
 
@@ -30,7 +30,7 @@ O mural fica entre a Vitrine e a Hora do Farol, com a hashtag **#OndeALuzAcende*
 
 Para colocar uma foto:
 
-1. Salve a foto em JPG, com uns 1000 px de largura, e envie para a pasta `assets/img/mural/`. No mural ela aparece em formato retrato (4:5), cortada pelo centro.
+1. Salve a foto em JPG, com uns 1000 px de largura, e envie para a pasta `assets/img/mural/`. No mural ela aparece em formato retrato (4:5), cortada pelo centro. Foto de outro site (um link do Instagram, por exemplo) não entra: ela precisa estar nessa pasta.
 2. No `config.js`, acrescente uma linha dentro de `mural`, por exemplo:
    `{ foto: 'assets/img/mural/ana.jpg', nome: 'Ana', texto: 'O melhor coado da cidade!' },`
    `nome` e `texto` são opcionais. A primeira da lista aparece primeiro, então ponha as mais novas em cima.
@@ -86,7 +86,26 @@ O que só quem cuida das contas da cafeteria pode fazer:
 
 - **Perfil da Empresa no Google** (business.google.com): é o que faz a cafeteria aparecer no Maps e em buscas como "cafeteria perto de mim". Use o mesmo nome, endereço e horário do site, e coloque este site como link.
 - **Google Search Console** (search.google.com/search-console): adicione `https://ananespolo.github.io/cafeteria-o-farol/` como "Prefixo do URL" e verifique pela opção "Tag HTML". Essa tag vai no `<head>` do `index.html`. Depois envie o `sitemap.xml`.
-- **Domínio próprio** (opcional, registro.br): um endereço como cafeteriaofarol.com.br pode apontar para este mesmo site pelo GitHub Pages.
+- **Domínio próprio** (opcional, registro.br): um endereço como cafeteriaofarol.com.br pode apontar para este mesmo site pelo GitHub Pages. Se fizer isso, verifique o domínio nas configurações da conta do GitHub (Settings → Pages), para ninguém conseguir usá-lo em outro site.
+
+## Segurança
+
+O site é estático: não tem login, formulário, banco de dados nem cookies, e não recebe arquivos de visitantes. Isso já fecha a maior parte das brechas comuns. Além disso:
+
+- **Só rodam scripts do próprio site.** Cada página tem uma Content-Security-Policy (a linha `<meta http-equiv="Content-Security-Policy">` no começo do `<head>`), que só libera arquivos do próprio site e as fontes do Google. Se um dia entrar algo de fora (um mapa embutido, um mural do Padlet, um pixel de anúncio), libere o domínio nessa linha em cada página (`index.html`, `cardapio/index.html` e `404.html`). Sem isso, o navegador bloqueia.
+- O único script escrito dentro do `index.html` (`document.documentElement.classList.add('js');`) é liberado pelo hash `sha256-…` da mesma linha. Se esse script mudar, o hash também precisa mudar.
+- **Os links do `config.js` passam por uma checagem.** `cardapioUrl` e `avaliacaoUrl` só valem com `https://`, e as fotos do mural só valem se estiverem no próprio site. Fora disso, o endereço é ignorado e aparece um aviso no console do navegador.
+- **Limite do GitHub Pages:** ele não deixa configurar cabeçalhos de segurança como o `X-Frame-Options`, então outro site consegue mostrar esta página dentro de um quadro. Como aqui não há login nem pagamento, o risco é baixo. Com domínio próprio atrás de um serviço como o Cloudflare, dá para incluir esses cabeçalhos.
+- **Conta do GitHub:** quem entra na conta `ananespolo` muda o site. Mantenha a verificação em duas etapas ligada (Settings → Password and authentication).
+
+Mural e WhatsApp:
+
+- Só publique foto com a autorização de quem aparece. Foto com criança, só com a autorização do responsável.
+- Foto mandada pelo WhatsApp como foto chega sem a localização do celular. Se chegar como documento, tire os dados antes de publicar (no Windows: botão direito no arquivo → Propriedades → Detalhes → Remover propriedades e informações pessoais).
+- No WhatsApp da cafeteria, abra só fotos. Arquivos e links mandados por números desconhecidos podem ser golpe.
+- O mural não puxa a hashtag sozinho: o que for postado com #OndeALuzAcende só aparece aqui se a cafeteria escolher.
+
+QR code das mesas: imprima o endereço embaixo do QR e confira de vez em quando se ninguém colou outro QR por cima (é um golpe comum).
 
 ## Pendências
 
@@ -104,6 +123,7 @@ O que só quem cuida das contas da cafeteria pode fazer:
 - `sitemap.xml`: lista de páginas para o Google
 - `assets/css/style.css`: estilos e paleta da marca
 - `assets/js/main.js`: interações (status ao vivo, contagem da Hora do Farol, filtros da vitrine, fotos do mural, menu marcado conforme a seção)
+- `assets/js/cardapio.js`: redirecionamento do endereço curto `/cardapio/`, com a mesma checagem de links do `main.js`
 - `assets/img/`: logo, ícones, selos, grafismos, padrões, fotos (as do mural ficam em `mural/`) e imagem de compartilhamento
 
 Site estático, sem etapa de build: o que for enviado para a branch `main` vai ao ar pelo GitHub Pages em cerca de um minuto.

@@ -20,12 +20,39 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Links e fotos do config.js passam por uma checagem ---------- */
+  // Um link só vale com https (ou se for do próprio site). Um "javascript:" ou um endereço
+  // digitado errado no config.js é ignorado, com um aviso no console do navegador.
+  const mesmoSite = (url) => url.origin === location.origin && url.protocol === location.protocol && /^(https?|file):$/.test(url.protocol);
+  const enderecoSeguro = (valor, nome) => {
+    if (!valor) return '';
+    try {
+      const url = new URL(String(valor).trim(), location.href);
+      if (url.protocol === 'https:' || mesmoSite(url)) return url.href;
+    } catch (e) { /* endereço inválido */ }
+    console.warn(`config.js: ${nome} ignorado ("${valor}"). Use um endereço que comece com https://`);
+    return '';
+  };
+  // Fotos do mural: só arquivos do próprio site (pasta assets/img/mural/)
+  const fotoDoSite = (valor) => {
+    try {
+      const url = new URL(String(valor).trim(), location.href);
+      if (mesmoSite(url)) return url.href;
+    } catch (e) { /* endereço inválido */ }
+    console.warn(`config.js: foto do mural ignorada ("${valor}"). Ela precisa estar no próprio site, em assets/img/mural/`);
+    return '';
+  };
+
   /* ---------- Cardápio: todos os botões apontam para o mesmo lugar ---------- */
-  if (cfg.cardapioUrl) $$('[data-cardapio]').forEach((a) => { a.href = cfg.cardapioUrl; });
+  const cardapioUrl = enderecoSeguro(cfg.cardapioUrl, 'cardapioUrl');
+  if (cardapioUrl) $$('[data-cardapio]').forEach((a) => { a.href = cardapioUrl; });
 
   /* ---------- Mural do Farol: as fotos do config.js entram antes dos convites ---------- */
   const mural = $('[data-mural]');
-  const fotosMural = Array.isArray(cfg.mural) ? cfg.mural.filter((f) => f && f.foto) : [];
+  const fotosMural = (Array.isArray(cfg.mural) ? cfg.mural : [])
+    .filter((f) => f && f.foto)
+    .map((f) => ({ foto: fotoDoSite(f.foto), nome: f.nome ? String(f.nome) : '', texto: f.texto ? String(f.texto) : '' }))
+    .filter((f) => f.foto);
   if (mural && fotosMural.length) {
     const convites = $$('.mural__card--convite', mural);
     const novas = document.createDocumentFragment();
@@ -58,7 +85,8 @@
     // Os convites completam o mural até 4 quadros, e sempre sobra um "Sua foto aqui"
     convites.slice(Math.max(1, 4 - fotosMural.length)).forEach((c) => c.remove());
   }
-  if (cfg.avaliacaoUrl) $$('[data-avaliacao]').forEach((a) => { a.href = cfg.avaliacaoUrl; a.hidden = false; });
+  const avaliacaoUrl = enderecoSeguro(cfg.avaliacaoUrl, 'avaliacaoUrl');
+  if (avaliacaoUrl) $$('[data-avaliacao]').forEach((a) => { a.href = avaliacaoUrl; a.hidden = false; });
 
   /* ---------- Horário em Guaratuba (America/Sao_Paulo) ---------- */
   const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
