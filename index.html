@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/main.js?v=9" defer></script>
 
   <script type="application/ld+json">
   {
@@ -81,6 +81,7 @@
         <a href="#pedidos">Pedidos</a>
         <a href="#a-casa">A casa</a>
         <a href="#vitrine">Vitrine</a>
+        <a href="#mural">Mural</a>
         <a href="#hora-do-farol">Hora do Farol</a>
         <a class="btn topo__nav-cardapio" href="cardapio/" data-cardapio>Ver cardápio</a>
       </nav>
@@ -333,6 +334,47 @@
       </div>
     </section>
 
+    <!-- Mural do Farol: fotos de quem passou por aqui (#OndeALuzAcende).
+         As fotos entram pelo config.js; os quadros "Sua foto aqui" completam o mural. -->
+    <section class="secao secao--farol mural" id="mural" aria-labelledby="titulo-mural">
+      <div class="container">
+        <div class="mural__topo">
+          <div class="mural__texto">
+            <p class="sobrelinha revelar">Mural do Farol</p>
+            <h2 class="titulo-1 revelar" id="titulo-mural">Mostre você onde a luz acende.</h2>
+            <p class="lead revelar" style="--atraso:.06s">Tirou uma foto aqui? Poste com a hashtag ou mande pelo WhatsApp, e ela pode aparecer neste mural.</p>
+          </div>
+          <div class="mural__chamada revelar" style="--atraso:.12s">
+            <p class="mural__hashtag">#OndeALuzAcende</p>
+            <div class="mural__acoes">
+              <a class="btn btn--luz" href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Mandar minha foto <span class="seta" aria-hidden="true">↗</span></a>
+              <button class="btn btn--contorno" type="button" data-copiar="#OndeALuzAcende" data-copiar-aviso="Hashtag copiada. Agora é só postar!">Copiar hashtag</button>
+            </div>
+            <a class="mural__avaliar" href="#mural" target="_blank" rel="noopener" data-avaliacao hidden>Deixar uma avaliação no Google <span aria-hidden="true">↗</span></a>
+            <p class="mural__nota">Só entram no mural fotos enviadas ou autorizadas por quem aparece nelas.</p>
+          </div>
+        </div>
+        <ul class="mural__fotos" data-mural aria-label="Fotos do mural">
+          <li class="mural__card mural__card--convite revelar">
+            <div class="mural__foto"><img src="assets/img/grafismos/feixe.svg" alt="" width="62" height="30" loading="lazy"><span>Sua foto aqui</span></div>
+            <p class="mural__legenda">A luz acesa na porta</p>
+          </li>
+          <li class="mural__card mural__card--convite revelar" style="--atraso:.06s">
+            <div class="mural__foto"><img src="assets/img/icones/cafe.svg" alt="" width="48" height="50" loading="lazy"><span>Sua foto aqui</span></div>
+            <p class="mural__legenda">O primeiro gole</p>
+          </li>
+          <li class="mural__card mural__card--convite revelar" style="--atraso:.12s">
+            <div class="mural__foto"><img src="assets/img/icones/bolos-e-doces.svg" alt="" width="54" height="40" loading="lazy"><span>Sua foto aqui</span></div>
+            <p class="mural__legenda">O doce do dia</p>
+          </li>
+          <li class="mural__card mural__card--convite revelar" style="--atraso:.18s">
+            <div class="mural__foto"><img src="assets/img/icones/fim-de-tarde.svg" alt="" width="56" height="36" loading="lazy"><span>Sua foto aqui</span></div>
+            <p class="mural__legenda">A Hora do Farol</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Hora do Farol -->
     <section class="secao secao--luz hora" id="hora-do-farol" aria-labelledby="titulo-hora">
       <div class="container hora__grade">
@@ -388,6 +430,7 @@
         <a href="cardapio/" data-cardapio>Cardápio</a>
         <a href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Pedidos pelo WhatsApp ↗</a>
         <a href="#visite">Como chegar</a>
+        <a href="#mural">Mural do Farol</a>
         <a href="#inicio">Voltar ao topo ↑</a>
       </nav>
     </div>

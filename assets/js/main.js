@@ -7,6 +7,8 @@
 
   const cfg = Object.assign({
     cardapioUrl: '',
+    mural: [],
+    avaliacaoUrl: '',
     fusoHorario: 'America/Sao_Paulo',
     diasAbertos: [1, 2, 3, 4, 5, 6],
     abre: '08:00',
@@ -20,6 +22,43 @@
 
   /* ---------- Cardápio: todos os botões apontam para o mesmo lugar ---------- */
   if (cfg.cardapioUrl) $$('[data-cardapio]').forEach((a) => { a.href = cfg.cardapioUrl; });
+
+  /* ---------- Mural do Farol: as fotos do config.js entram antes dos convites ---------- */
+  const mural = $('[data-mural]');
+  const fotosMural = Array.isArray(cfg.mural) ? cfg.mural.filter((f) => f && f.foto) : [];
+  if (mural && fotosMural.length) {
+    const convites = $$('.mural__card--convite', mural);
+    const novas = document.createDocumentFragment();
+    fotosMural.forEach((f, i) => {
+      const card = document.createElement('li');
+      card.className = 'mural__card revelar';
+      card.style.setProperty('--atraso', `${(i % 4) * 0.06}s`);
+      const moldura = document.createElement('div');
+      moldura.className = 'mural__foto';
+      const img = document.createElement('img');
+      img.src = f.foto;
+      img.alt = f.nome ? `Foto de ${f.nome} no Farol` : 'Foto de um cliente no Farol';
+      img.loading = 'lazy';
+      moldura.appendChild(img);
+      card.appendChild(moldura);
+      if (f.texto || f.nome) {
+        const legenda = document.createElement('p');
+        legenda.className = 'mural__legenda';
+        if (f.texto) legenda.append(`“${f.texto}”`);
+        if (f.nome) {
+          const nome = document.createElement('span');
+          nome.textContent = f.nome;
+          legenda.appendChild(nome);
+        }
+        card.appendChild(legenda);
+      }
+      novas.appendChild(card);
+    });
+    mural.insertBefore(novas, convites[0] || null);
+    // Os convites completam o mural até 4 quadros, e sempre sobra um "Sua foto aqui"
+    convites.slice(Math.max(1, 4 - fotosMural.length)).forEach((c) => c.remove());
+  }
+  if (cfg.avaliacaoUrl) $$('[data-avaliacao]').forEach((a) => { a.href = cfg.avaliacaoUrl; a.hidden = false; });
 
   /* ---------- Horário em Guaratuba (America/Sao_Paulo) ---------- */
   const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -145,7 +184,7 @@
     const texto = b.dataset.copiar;
     try {
       await navigator.clipboard.writeText(texto);
-      avisar('Endereço copiado. Até já!');
+      avisar(b.dataset.copiarAviso || 'Endereço copiado. Até já!');
     } catch (e) {
       avisar(texto);
     }
