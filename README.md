@@ -14,6 +14,8 @@ O que muda com frequência fica em `assets/js/config.js`:
 
 Os horários também estão escritos no `index.html` (tabela de horários, rodapé e dados para o Google). Se mudarem, atualize os dois arquivos.
 
+O link do WhatsApp para pedidos (`https://wa.me/message/LRYPQLJEQ4PVL1`) aparece duas vezes no `index.html`: no botão da seção "Pedidos e contato" e no rodapé. Se mudar, troque nos dois lugares (procure por `wa.me`).
+
 ## Link fixo do cardápio
 
 `https://ananespolo.github.io/o-farol/cardapio/` redireciona para o `cardapioUrl`. Use esse endereço no QR code das mesas: se o cardápio mudar de lugar, basta trocar o link no `config.js` e o QR continua valendo.
@@ -43,7 +45,8 @@ Onde cada coisa aparece:
 ## Pendências
 
 - Os itens da vitrine são exemplos tirados do manual; ajustar com o cardápio real.
-- Adicionar Instagram e WhatsApp quando existirem.
+- Adicionar o Instagram quando existir.
+- As mensagens da conversa na seção de pedidos são exemplos de perguntas; troque se quiser outras.
 
 ## Estrutura
 

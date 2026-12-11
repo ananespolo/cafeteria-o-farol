@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js" defer></script>
@@ -67,6 +67,7 @@
         <a href="#a-casa">A casa</a>
         <a href="#vitrine">Vitrine</a>
         <a href="#hora-do-farol">Hora do Farol</a>
+        <a href="#pedidos">Pedidos</a>
         <a href="#visite">Visite</a>
         <a class="btn btn--luz topo__nav-cardapio" href="cardapio/" data-cardapio>Ver cardápio</a>
       </nav>
@@ -268,6 +269,36 @@
       </div>
     </section>
 
+    <!-- Pedidos -->
+    <section class="secao pedidos" id="pedidos" data-bg="nevoa" aria-labelledby="titulo-pedidos">
+      <div class="container pedidos__grade">
+        <div class="pedidos__texto">
+          <p class="sobrelinha revelar">Pedidos e contato</p>
+          <h2 class="titulo-1 revelar" id="titulo-pedidos">Manda um sinal pelo WhatsApp.</h2>
+          <p class="lead revelar" style="--atraso:.06s">Pedido para viagem, encomenda ou aquela dúvida sobre o cardápio: é só chamar. A conversa abre direto com O Farol.</p>
+          <div class="pedidos__acoes revelar" style="--atraso:.12s">
+            <a class="btn btn--luz" href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Chamar no WhatsApp <span class="seta" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="conversa revelar" style="--atraso:.1s">
+          <div class="conversa__tela">
+            <div class="conversa__topo" aria-hidden="true">
+              <span class="conversa__avatar"><img src="assets/img/logo/simbolo-positivo.svg" alt="" width="28" height="32" loading="lazy"></span>
+              <span class="conversa__nome">O Farol<small>Cafeteria &amp; Confeitaria</small></span>
+            </div>
+            <ul class="conversa__mensagens">
+              <li class="balao revelar" style="--atraso:.3s">Oi! Qual é o bolo do dia?</li>
+              <li class="balao revelar" style="--atraso:.55s">Separa dois coados para viagem? Passo às 17h.</li>
+              <li class="balao revelar" style="--atraso:.8s">Tem opção vegana hoje?</li>
+              <li class="balao balao--farol revelar" style="--atraso:1.15s"><span class="digitando" aria-hidden="true"><span></span><span></span><span></span></span><span class="sr-only">O Farol está digitando</span></li>
+            </ul>
+          </div>
+          <figcaption class="conversa__legenda">Exemplos do que dá para perguntar.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Visite -->
     <section class="secao visite" id="visite" data-bg="areia" aria-labelledby="titulo-visite">
       <div class="container visite__grade">
@@ -338,6 +369,7 @@
       </div>
       <nav class="rodape__links" aria-label="Rodapé">
         <a href="cardapio/" data-cardapio>Cardápio</a>
+        <a href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Pedidos pelo WhatsApp ↗</a>
         <a href="#visite">Como chegar</a>
         <a href="#inicio">Voltar ao topo ↑</a>
       </nav>
