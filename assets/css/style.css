@@ -167,12 +167,12 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 }
 .topo__nav-cardapio { display: none; }
 .topo__acoes { display: flex; align-items: center; gap: 8px; justify-self: end; }
-.topo__cardapio { margin-top: 3px; }
+.topo__pedido { margin-top: 3px; }
 .topo__status { white-space: nowrap; }
 /* Enquanto o logo grande está na tela, o topo mostra só o menu: o logo é o primeiro a ser visto */
-.topo__status, .topo__cardapio { transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s var(--ease), opacity .4s var(--ease), visibility .4s; }
+.topo__status, .topo__pedido { transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s var(--ease), opacity .4s var(--ease), visibility .4s; }
 .js .topo:not(.mostra-logo) .topo__status,
-.js .topo:not(.mostra-logo) .topo__cardapio { opacity: 0; visibility: hidden; transform: translateY(-6px); }
+.js .topo:not(.mostra-logo) .topo__pedido { opacity: 0; visibility: hidden; transform: translateY(-6px); }
 .topo__menu {
   display: none; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px 0 12px; margin-bottom: 3px;
   border: 2px solid var(--azul-farol); border-radius: 10px; background: var(--areia-clara);
@@ -218,9 +218,9 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .hero__logo { margin: 0 0 calc(var(--logo-w) * .16); }
 .hero__logo img { width: var(--logo-w); }
 .hero__assinatura { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2rem); line-height: 1.2; letter-spacing: -.012em; }
-.hero__texto { max-width: 60ch; margin: 10px auto 28px; color: var(--texto-suave); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); text-wrap: balance; }
+.hero__texto { max-width: 60ch; margin: 10px auto 24px; color: var(--texto-suave); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); text-wrap: balance; }
 .hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; }
-/* Um botão só; "Como chegar" é um link simples, para não disputar com o logo */
+/* Um botão só (o pedido); "Ver cardápio" é um link simples, para não disputar com o logo */
 .hero__link {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 .4em; margin-bottom: 4px;
   font-weight: 700; font-size: .9375rem; letter-spacing: .01em;
@@ -228,7 +228,16 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
   transition: text-decoration-color .2s var(--ease);
 }
 .hero__link:hover { text-decoration-color: var(--luz); }
-.hero__status { margin-top: 14px; }
+/* O essencial na abertura: se está aberto agora, o horário e o endereço */
+.hero__info { display: grid; justify-items: center; gap: 8px; margin-top: 14px; }
+.hero__local { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: .9375rem; font-weight: 500; line-height: 1.4; }
+.hero__local a {
+  display: inline-flex; align-items: center; gap: 7px;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: rgba(14, 34, 56, .25);
+  transition: text-decoration-color .2s var(--ease);
+}
+.hero__local a:hover { text-decoration-color: var(--luz); }
+.icone { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Seções ---------- */
 .secao { position: relative; padding: clamp(84px, 10vw, 140px) 0; }
@@ -527,23 +536,16 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .pagina-capa .btn--luz { --btn-borda: #9E6B12; --btn-base: #9E6B12; }
 
 /* ---------- Responsivo ---------- */
-/* Topo em telas médias: o aviso de horário sai (ele também está no início e em Visite)
+/* Topo em telas médias: o aviso de horário sai (ele também está no início e em Horário e local)
    e os links ficam mais juntos, para o menu caber sem apertar o logo */
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .topo__status { display: none; }
 }
 @media (max-width: 1000px) {
   .topo__nav a:not(.btn) { padding-inline: 10px; }
 }
-@media (max-width: 1080px) {
-  .valores { grid-template-columns: repeat(2, 1fr); }
-  .servicos__grade { grid-template-columns: repeat(2, 1fr); }
-  .servico:nth-child(odd) { border-right: 1px solid var(--linha-grade); }
-  .servico:nth-child(even) { border-right: 0; }
-  .servico:nth-child(n+5) { border-bottom: 1px solid var(--linha-grade); }
-  .servico:nth-child(n+7) { border-bottom: 0; }
-}
-@media (max-width: 900px) {
+/* Abaixo de 960px os cinco links não cabem ao lado do logo: o menu vira o botão "Menu" */
+@media (max-width: 960px) {
   :root { --topo-h: 68px; }
   .topo__inner { display: flex; }
   .topo__nav {
@@ -558,10 +560,18 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
   .topo__nav a[aria-current="true"]::after { left: auto; right: 18px; top: 50%; bottom: auto; margin: -3px 0 0; }
   .topo__nav-cardapio { display: inline-flex; margin-top: 10px; }
   .topo__acoes { margin-left: auto; }
-  .topo__status { display: none; }
   .topo__menu { display: inline-flex; }
   .topo__logo img { width: 144px; }
-
+}
+@media (max-width: 1080px) {
+  .valores { grid-template-columns: repeat(2, 1fr); }
+  .servicos__grade { grid-template-columns: repeat(2, 1fr); }
+  .servico:nth-child(odd) { border-right: 1px solid var(--linha-grade); }
+  .servico:nth-child(even) { border-right: 0; }
+  .servico:nth-child(n+5) { border-bottom: 1px solid var(--linha-grade); }
+  .servico:nth-child(n+7) { border-bottom: 0; }
+}
+@media (max-width: 900px) {
   .secao__topo, .casa__intro { grid-template-columns: 1fr; }
   .conceito { grid-template-columns: 1fr; }
   .polaroide { width: min(100% - 40px, 300px); }
@@ -573,11 +583,15 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
   .pedidos__grade { grid-template-columns: 1fr; }
   .conversa { width: min(100%, 460px); justify-self: center; }
   .visite__grade { grid-template-columns: 1fr; }
-  .fachada { order: -1; }
   .rodape__grade { grid-template-columns: 1fr; justify-items: start; }
 }
 @media (max-width: 560px) {
-  .topo__cardapio { display: none; }
+  /* No celular, o topo leva o logo, o "Fazer pedido" e o menu só com o ícone */
+  .topo__inner { gap: 10px; }
+  .topo__acoes { gap: 6px; }
+  .topo__logo img { width: 136px; }
+  .topo__menu { gap: 0; padding: 0 12px; }
+  .topo__menu-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .visite__acoes .btn { flex: 1 1 100%; }
   .valores { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; }
   .servico { padding: 22px 16px 24px; }
@@ -586,4 +600,16 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
   .toldo { height: 60px; }
   .item__nome { font-size: 1.2rem; }
   .horarios__lista li { font-size: .9688rem; }
+}
+/* Telas baixas (celular com a barra do navegador, notebook pequeno): menos ar no início,
+   para o pedido, o horário, o endereço e as ondas caberem na primeira tela */
+@media (max-height: 760px) {
+  .hero { padding-top: calc(var(--topo-h) + 8px); }
+  .hero__logo { margin-bottom: calc(var(--logo-w) * .1); }
+  .hero__texto { margin-bottom: 18px; }
+  .hero__info { margin-top: 10px; }
+}
+@media (max-height: 760px) and (max-width: 560px) {
+  /* No celular, enquanto o logo grande aparece, o topo tem só o botão Menu, à direita */
+  .hero { padding-top: calc(var(--topo-h) - 12px); }
 }

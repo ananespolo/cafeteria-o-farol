@@ -1,6 +1,6 @@
-# O Farol · Cafeteria & Confeitaria
+# Cafeteria O Farol
 
-Landing page d'O Farol, cafeteria e confeitaria no centro de Guaratuba (PR).
+Landing page da Cafeteria O Farol, cafeteria e confeitaria no centro de Guaratuba (PR).
 
 **Preview:** https://ananespolo.github.io/o-farol/
 
@@ -12,9 +12,9 @@ O que muda com frequência fica em `assets/js/config.js`:
 - `diasAbertos`, `abre`, `fecha`: dias e horário de funcionamento (0 = domingo). Eles controlam o aviso "Aberto agora / Fechado agora", a luminária da fachada e o destaque do dia na tabela de horários.
 - `horaDoFarol`: início e fim do ritual da tarde, usados na contagem regressiva.
 
-Os horários também estão escritos no `index.html` (tabela de horários, rodapé e dados para o Google). Se mudarem, atualize os dois arquivos.
+Os horários também estão escritos no `index.html`: no início, na tabela de horários, no rodapé, na descrição para o Google e nos dados para o Google. Se mudarem, atualize os dois arquivos (procure por `19h` e `19:00`).
 
-O link do WhatsApp para pedidos (`https://wa.me/message/LRYPQLJEQ4PVL1`) aparece duas vezes no `index.html`: no botão da seção "Pedidos e contato" e no rodapé. Se mudar, troque nos dois lugares (procure por `wa.me`).
+O link do WhatsApp para pedidos (`https://wa.me/message/LRYPQLJEQ4PVL1`) aparece em cinco lugares no `index.html`: no botão do início, no "Fazer pedido" do topo, na seção "Pedidos e contato", no rodapé e nos dados para o Google. Se mudar, troque em todos (procure por `wa.me`).
 
 ## Link fixo do cardápio
 
@@ -35,24 +35,42 @@ Na exportação, só os fundos dos quadros do Figma foram retirados e o enquadra
 
 Onde cada coisa aparece:
 
-- Início: o sol (grafismo Sol) se pondo no mar (padrão Ondas, em Azul Maré)
+- Início: o mar (padrão Ondas, em Azul Maré) embaixo do logo
 - A casa: foto da janela com o Selo colado; valores com o Sol pousado na linha
 - Vitrine: toldo com as Listras do farol; bolo do dia sobre as Ondas, como no post do manual
 - Hora do Farol: o sol se põe atrás do mar; o Feixe de luz marca a contagem
 - Rodapé: Faixas do pôr do sol e Ondas
 - Página do cardápio: Sóis bem de leve no fundo
 
+## Google
+
+O site já tem:
+
+- título e descrição com "cafeteria", "café" e "Guaratuba";
+- os dados da cafeteria para o Google (tipo `CafeOrCoffeeShop`, com endereço, horário e link de pedido);
+- o `sitemap.xml`.
+
+A página `cardapio/` fica fora da busca (`noindex`), para o Google mostrar a página inicial.
+
+O que só quem cuida das contas da cafeteria pode fazer:
+
+- **Perfil da Empresa no Google** (business.google.com): é o que faz a cafeteria aparecer no Maps e em buscas como "cafeteria perto de mim". Use o mesmo nome, endereço e horário do site, e coloque este site como link.
+- **Google Search Console** (search.google.com/search-console): adicione `https://ananespolo.github.io/o-farol/` como "Prefixo do URL" e verifique pela opção "Tag HTML". Essa tag vai no `<head>` do `index.html`. Depois envie o `sitemap.xml`.
+- **Domínio próprio** (opcional, registro.br): um endereço como cafeteriaofarol.com.br pode apontar para este mesmo site pelo GitHub Pages.
+
 ## Pendências
 
 - Os itens da vitrine são exemplos tirados do manual; ajustar com o cardápio real.
 - Adicionar o Instagram quando existir.
 - As mensagens da conversa na seção de pedidos são exemplos de perguntas; troque se quiser outras.
+- Criar o Perfil da Empresa no Google e enviar o sitemap no Search Console (veja "Google").
 
 ## Estrutura
 
 - `index.html`: página principal
 - `cardapio/index.html`: redirecionamento para o cardápio
 - `404.html`: página de erro
+- `sitemap.xml`: lista de páginas para o Google
 - `assets/css/style.css`: estilos e paleta da marca
 - `assets/js/main.js`: interações (status ao vivo, contagem da Hora do Farol, filtros da vitrine, cor do fundo ao rolar)
 - `assets/img/`: logo, ícones, selos, grafismos, padrões, foto e imagem de compartilhamento
