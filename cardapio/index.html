@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Segurança: só rodam scripts do próprio site e só as fontes do Google vêm de fora (veja o README) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <!-- Segurança: só rodam scripts do próprio site e nada é carregado de fora (veja o README) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Cardápio · Cafeteria O Farol · Guaratuba</title>
   <meta name="description" content="Cardápio da Cafeteria O Farol: cafés especiais, confeitaria artesanal e brunch no centro de Guaratuba.">
   <!-- Página de passagem para o cardápio: fica fora do Google, quem aparece na busca é a página inicial -->
@@ -13,10 +13,9 @@
   <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=9">
+  <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=10">
   <script src="../assets/js/config.js"></script>
   <!-- Endereço curto /cardapio/: redireciona para o cardápio definido em assets/js/config.js -->
   <script src="../assets/js/cardapio.js?v=10"></script>

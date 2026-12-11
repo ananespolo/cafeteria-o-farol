@@ -5,6 +5,16 @@
    âmbar como luz, e os padrões (Ondas, Faixas, Listras, Sóis) em faixas e painéis.
    Padrões e grafismos (Sol, Feixe de luz, Selo) foram copiados do Figma da identidade visual. */
 
+/* Fontes da marca, servidas pelo próprio site (as visitas não passam pelo Google):
+   Fraunces nos títulos e DM Sans no texto. São fontes variáveis só com o alfabeto latino,
+   que cobre o português, e o mesmo arquivo atende todos os pesos. Os pesos declarados são
+   os mesmos que o Google Fonts usava, para a letra continuar igual. Licença: assets/fonts/README.md */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/dm-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/dm-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/dm-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/fraunces-latin.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/fraunces-latin.woff2") format("woff2"); }
+
 :root {
   /* Paleta do manual */
   --azul-farol: #0E2238;   /* principal */

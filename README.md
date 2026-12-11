@@ -92,7 +92,8 @@ O que só quem cuida das contas da cafeteria pode fazer:
 
 O site é estático: não tem login, formulário, banco de dados nem cookies, e não recebe arquivos de visitantes. Isso já fecha a maior parte das brechas comuns. Além disso:
 
-- **Só rodam scripts do próprio site.** Cada página tem uma Content-Security-Policy (a linha `<meta http-equiv="Content-Security-Policy">` no começo do `<head>`), que só libera arquivos do próprio site e as fontes do Google. Se um dia entrar algo de fora (um mapa embutido, um mural do Padlet, um pixel de anúncio), libere o domínio nessa linha em cada página (`index.html`, `cardapio/index.html` e `404.html`). Sem isso, o navegador bloqueia.
+- **Só rodam scripts do próprio site.** Cada página tem uma Content-Security-Policy (a linha `<meta http-equiv="Content-Security-Policy">` no começo do `<head>`), que só libera arquivos do próprio site: nada é carregado de fora. Se um dia entrar algo de fora (um mapa embutido, um mural do Padlet, um pixel de anúncio), libere o domínio nessa linha em cada página (`index.html`, `cardapio/index.html` e `404.html`). Sem isso, o navegador bloqueia.
+- **As fontes ficam no próprio site** (`assets/fonts/`). Por isso as visitas não passam pelo Google, e o endereço IP de quem visita não vai para ninguém além do GitHub, que hospeda o site.
 - O único script escrito dentro do `index.html` (`document.documentElement.classList.add('js');`) é liberado pelo hash `sha256-…` da mesma linha. Se esse script mudar, o hash também precisa mudar.
 - **Os links do `config.js` passam por uma checagem.** `cardapioUrl` e `avaliacaoUrl` só valem com `https://`, e as fotos do mural só valem se estiverem no próprio site. Fora disso, o endereço é ignorado e aparece um aviso no console do navegador.
 - **Limite do GitHub Pages:** ele não deixa configurar cabeçalhos de segurança como o `X-Frame-Options`, então outro site consegue mostrar esta página dentro de um quadro. Como aqui não há login nem pagamento, o risco é baixo. Com domínio próprio atrás de um serviço como o Cloudflare, dá para incluir esses cabeçalhos.
@@ -124,6 +125,7 @@ QR code das mesas: imprima o endereço embaixo do QR e confira de vez em quando 
 - `assets/css/style.css`: estilos e paleta da marca
 - `assets/js/main.js`: interações (status ao vivo, contagem da Hora do Farol, filtros da vitrine, fotos do mural, menu marcado conforme a seção)
 - `assets/js/cardapio.js`: redirecionamento do endereço curto `/cardapio/`, com a mesma checagem de links do `main.js`
+- `assets/fonts/`: fontes Fraunces e DM Sans, de licença livre (veja o README da pasta)
 - `assets/img/`: logo, ícones, selos, grafismos, padrões, fotos (as do mural ficam em `mural/`) e imagem de compartilhamento
 
 Site estático, sem etapa de build: o que for enviado para a branch `main` vai ao ar pelo GitHub Pages em cerca de um minuto.
