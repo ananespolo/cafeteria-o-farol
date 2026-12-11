@@ -2,7 +2,9 @@
 
 Landing page da Cafeteria O Farol, cafeteria e confeitaria no centro de Guaratuba (PR).
 
-**Preview:** https://ananespolo.github.io/o-farol/
+**Site:** https://ananespolo.github.io/cafeteria-o-farol/
+
+O endereço antigo, `https://ananespolo.github.io/o-farol/`, leva para este. Quem faz isso é o repositório `ananespolo/o-farol`, que só tem o redirecionamento: não apague esse repositório enquanto o link antigo ainda circular.
 
 ## Como atualizar
 
@@ -18,7 +20,7 @@ O link do WhatsApp para pedidos (`https://wa.me/message/LRYPQLJEQ4PVL1`) aparece
 
 ## Link fixo do cardápio
 
-`https://ananespolo.github.io/o-farol/cardapio/` redireciona para o `cardapioUrl`. Use esse endereço no QR code das mesas: se o cardápio mudar de lugar, basta trocar o link no `config.js` e o QR continua valendo.
+`https://ananespolo.github.io/cafeteria-o-farol/cardapio/` redireciona para o `cardapioUrl`. Use esse endereço no QR code das mesas: se o cardápio mudar de lugar, basta trocar o link no `config.js` e o QR continua valendo.
 
 ## Logo, ícones, selos, padrões e fotos
 
@@ -55,7 +57,7 @@ A página `cardapio/` fica fora da busca (`noindex`), para o Google mostrar a p�
 O que só quem cuida das contas da cafeteria pode fazer:
 
 - **Perfil da Empresa no Google** (business.google.com): é o que faz a cafeteria aparecer no Maps e em buscas como "cafeteria perto de mim". Use o mesmo nome, endereço e horário do site, e coloque este site como link.
-- **Google Search Console** (search.google.com/search-console): adicione `https://ananespolo.github.io/o-farol/` como "Prefixo do URL" e verifique pela opção "Tag HTML". Essa tag vai no `<head>` do `index.html`. Depois envie o `sitemap.xml`.
+- **Google Search Console** (search.google.com/search-console): adicione `https://ananespolo.github.io/cafeteria-o-farol/` como "Prefixo do URL" e verifique pela opção "Tag HTML". Essa tag vai no `<head>` do `index.html`. Depois envie o `sitemap.xml`.
 - **Domínio próprio** (opcional, registro.br): um endereço como cafeteriaofarol.com.br pode apontar para este mesmo site pelo GitHub Pages.
 
 ## Pendências
