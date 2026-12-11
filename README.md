@@ -18,15 +18,27 @@ Os horários também estão escritos no `index.html` (tabela de horários, rodap
 
 `https://ananespolo.github.io/o-farol/cardapio/` redireciona para o `cardapioUrl`. Use esse endereço no QR code das mesas: se o cardápio mudar de lugar, basta trocar o link no `config.js` e o QR continua valendo.
 
-## Logo, ícones e selos
+## Logo, ícones, selos, padrões e fotos
 
-Os SVGs em `assets/img/` foram exportados do arquivo "O Farol — Identidade Visual" no Figma:
+Os SVGs em `assets/img/` vieram do arquivo "O Farol — Identidade Visual" no Figma:
 
 - `logo/`: componentes "Logo final · Assinatura" e "Logo final · Símbolo"
 - `icones/`: os 8 ícones da etapa "9.2 Ícones"
 - `selos/`: componentes "Selo / … · Ícone"
+- `grafismos/`: Sol, Feixe de luz e o Selo O Farol (etapa "9.3 Grafismos e selo")
+- `padroes/`: Ondas, Listras do farol e Sóis (etapa "9.1 Padrões gráficos") redesenhados como blocos que se repetem, com as mesmas medidas do Figma. As Faixas do pôr do sol do rodapé são feitas direto no CSS.
+- `fotos/janela.jpg`: recorte da "Foto original" da fachada (revisão de 30/11), só com a janela de atendimento
 
 Na exportação, só os fundos dos quadros do Figma foram retirados e o enquadramento foi ajustado ao desenho. Os traços são os originais. O favicon e a imagem de compartilhamento (`assets/img/og-image.png`) foram gerados a partir desses SVGs.
+
+Onde cada coisa aparece:
+
+- Início: o sol (grafismo Sol) se pondo no mar (padrão Ondas, em Azul Maré)
+- A casa: foto da janela com o Selo colado; valores com o Sol pousado na linha
+- Vitrine: toldo com as Listras do farol; bolo do dia sobre as Ondas, como no post do manual
+- Hora do Farol: o sol se põe atrás do mar; o Feixe de luz marca a contagem
+- Rodapé: Faixas do pôr do sol e Ondas
+- Página do cardápio: Sóis bem de leve no fundo
 
 ## Pendências
 
@@ -40,6 +52,6 @@ Na exportação, só os fundos dos quadros do Figma foram retirados e o enquadra
 - `404.html`: página de erro
 - `assets/css/style.css`: estilos e paleta da marca
 - `assets/js/main.js`: interações (status ao vivo, contagem da Hora do Farol, filtros da vitrine, cor do fundo ao rolar)
-- `assets/img/`: logo, ícones, selos e imagem de compartilhamento
+- `assets/img/`: logo, ícones, selos, grafismos, padrões, foto e imagem de compartilhamento
 
 Site estático, sem etapa de build: o que for enviado para a branch `main` vai ao ar pelo GitHub Pages em cerca de um minuto.

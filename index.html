@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js" defer></script>
@@ -87,22 +87,29 @@
 
     <!-- Início -->
     <section class="hero" id="inicio" data-bg="areia" aria-label="Início">
-      <div class="hero__luz" aria-hidden="true"></div>
+      <div class="hero__cena" aria-hidden="true">
+        <span class="hero__sol"></span>
+        <div class="mar">
+          <span class="mar__reflexo"></span>
+          <span class="mar__reflexo mar__reflexo--2"></span>
+          <span class="mar__ondas"></span>
+          <span class="mar__ondas mar__ondas--2"></span>
+        </div>
+      </div>
       <div class="hero__inner container">
-        <p class="status" data-status role="status">
-          <span class="status__luz" aria-hidden="true"></span><span data-status-texto>Segunda a sábado, das 8h às 19h</span>
-        </p>
         <h1 class="hero__logo" data-hero-logo>
           <img src="assets/img/logo/logo-vertical-positivo.svg" alt="O Farol · Cafeteria &amp; Confeitaria" width="265" height="227">
         </h1>
         <p class="hero__assinatura">Sempre uma luz acesa.</p>
-        <p class="hero__texto">Cafés especiais, confeitaria artesanal e brunch no centro de Guaratuba. Metade do cardápio é vegana, então ninguém da mesa fica de fora.</p>
+        <p class="hero__texto">Cafés especiais, confeitaria artesanal e brunch no centro de Guaratuba.</p>
         <div class="hero__acoes">
-          <a class="btn btn--farol" href="cardapio/" data-cardapio>Ver cardápio <span class="seta" aria-hidden="true">→</span></a>
-          <a class="btn btn--linha" href="#visite">Como chegar</a>
+          <a class="btn btn--luz" href="cardapio/" data-cardapio>Ver cardápio <span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn" href="#visite">Como chegar</a>
         </div>
+        <p class="status hero__status" data-status role="status">
+          <span class="status__luz" aria-hidden="true"></span><span data-status-texto>Segunda a sábado, das 8h às 19h</span>
+        </p>
       </div>
-      <div class="divisor divisor--anima hero__divisor" aria-hidden="true"></div>
     </section>
 
     <!-- A casa -->
@@ -116,23 +123,28 @@
           <p class="lead revelar" style="--atraso:.1s">O Farol é a cafeteria e confeitaria da Amplaeduca, escola de cursos profissionalizantes com foco náutico no centro de Guaratuba. O nome vem da escola: o farol é a luz que guia quem está chegando.</p>
         </div>
 
-        <div class="conceito revelar">
-          <div>
+        <div class="conceito">
+          <div class="revelar">
             <p class="sobrelinha sobrelinha--luz">O conceito</p>
             <p class="conceito__titulo">Uma luz acesa para você chegar.</p>
+            <div class="conceito__texto">
+              <p>O farol existe para quem está chegando. O Farol também: para quem sai da loja no fim do expediente, para quem vem do treino, para quem passeia pelo centro depois da praia.</p>
+              <p>E a luz acende para todo mundo: metade do cardápio é vegana, então ninguém da mesa fica de fora.</p>
+            </div>
+            <div class="cortes cortes--esquerda conceito__cortes" aria-hidden="true"><span></span><span></span><span></span></div>
           </div>
-          <div class="conceito__texto">
-            <p>O farol existe para quem está chegando. O Farol também: para quem sai da loja no fim do expediente, para quem vem do treino, para quem passeia pelo centro depois da praia.</p>
-            <p>E a luz acende para todo mundo: metade do cardápio é vegana, então ninguém da mesa fica de fora.</p>
-          </div>
-          <div class="cortes conceito__cortes" aria-hidden="true"><span></span><span></span><span></span></div>
+          <figure class="polaroide revelar" style="--atraso:.12s">
+            <img class="polaroide__foto" src="assets/img/fotos/janela.jpg" alt="A janela de atendimento d’O Farol: toldo azul, balcão de madeira e as luminárias acesas lá dentro" width="428" height="460" loading="lazy">
+            <figcaption>A janela de atendimento, na R. Cap. João Pedro.</figcaption>
+            <img class="polaroide__selo" src="assets/img/grafismos/selo.svg" alt="" width="720" height="720" loading="lazy">
+          </figure>
         </div>
 
         <ul class="valores" aria-label="Nossos valores">
-          <li class="cartao valor revelar"><span class="traco" aria-hidden="true"></span><h3>Acolhimento</h3><p>Receber todo mundo como em casa.</p></li>
-          <li class="cartao valor revelar" style="--atraso:.08s"><span class="traco" aria-hidden="true"></span><h3>Cuidado artesanal</h3><p>Feito à mão, com bons ingredientes.</p></li>
-          <li class="cartao valor revelar" style="--atraso:.16s"><span class="traco" aria-hidden="true"></span><h3>Constância</h3><p>Como o farol que não apaga: a mesma qualidade todo dia.</p></li>
-          <li class="cartao valor revelar" style="--atraso:.24s"><span class="traco" aria-hidden="true"></span><h3>Encontro</h3><p>Espaço para conversas, pausas e boas ideias.</p></li>
+          <li class="valor revelar"><h3>Acolhimento</h3><p>Receber todo mundo como em casa.</p></li>
+          <li class="valor revelar" style="--atraso:.08s"><h3>Cuidado artesanal</h3><p>Feito à mão, com bons ingredientes.</p></li>
+          <li class="valor revelar" style="--atraso:.16s"><h3>Constância</h3><p>Como o farol que não apaga: a mesma qualidade todo dia.</p></li>
+          <li class="valor revelar" style="--atraso:.24s"><h3>Encontro</h3><p>Espaço para conversas, pausas e boas ideias.</p></li>
         </ul>
       </div>
     </section>
@@ -162,6 +174,7 @@
 
     <!-- Vitrine -->
     <section class="secao vitrine" id="vitrine" data-bg="leite" aria-labelledby="titulo-vitrine">
+      <div class="toldo revelar" aria-hidden="true"></div>
       <div class="container">
         <div class="secao__topo vitrine__topo">
           <div class="revelar">
@@ -180,12 +193,13 @@
 
         <div class="vitrine__grade">
           <aside class="bolo revelar" aria-label="Bolo do dia">
-            <span class="selo selo--grande bolo__selo" title="Vegano"><img src="assets/img/selos/vegano.svg" alt="Vegano" width="24" height="24"></span>
-            <p class="sobrelinha bolo__sobrelinha">Bolo do dia</p>
-            <p class="bolo__titulo">Laranja com calda de chocolate</p>
-            <p class="bolo__meta">Feito hoje · consumir em até 3 dias</p>
-            <div class="cortes cortes--esquerda" aria-hidden="true"><span></span><span></span><span></span></div>
-            <a class="btn btn--farol bolo__botao" href="cardapio/" data-cardapio>Ver cardápio completo <span class="seta" aria-hidden="true">→</span></a>
+            <div class="bolo__cartao">
+              <span class="selo selo--grande bolo__selo" title="Vegano"><img src="assets/img/selos/vegano.svg" alt="Vegano" width="24" height="24"></span>
+              <p class="sobrelinha bolo__sobrelinha">Bolo do dia</p>
+              <p class="bolo__titulo">Laranja com calda de chocolate</p>
+              <p class="bolo__meta">Feito hoje · consumir em até 3 dias</p>
+            </div>
+            <a class="btn btn--luz bolo__botao" href="cardapio/" data-cardapio>Ver cardápio completo <span class="seta" aria-hidden="true">→</span></a>
           </aside>
 
           <div class="lista revelar" style="--atraso:.08s">
@@ -242,9 +256,17 @@
                 <rect x="-50" y="256" width="500" height="8" fill="#000"/>
                 <rect x="-50" y="276" width="500" height="280" fill="#000"/>
               </mask>
+              <path id="onda-sol" d="M-174 0C-159.5-5.07-145-5.07-130.5 0S-101.5 5.07-87 0-58-5.07-43.5 0-14.5 5.07 0 0 29-5.07 43.5 0 72.5 5.07 87 0 116-5.07 130.5 0 159.5 5.07 174 0 203-5.07 217.5 0 246.5 5.07 261 0 290-5.07 304.5 0 333.5 5.07 348 0 377-5.07 391.5 0 420.5 5.07 435 0 464-5.07 478.5 0 507.5 5.07 522 0" fill="none" stroke="#F5EEE2" stroke-opacity=".4" stroke-width="2.7" stroke-linecap="round"/>
             </defs>
             <g mask="url(#mascara-sol)">
               <g data-sol><circle cx="200" cy="150" r="122" fill="#F2B440"/></g>
+            </g>
+            <!-- o sol se põe atrás do mar (padrão Ondas, em Azul Maré) -->
+            <rect x="-60" y="276" width="520" height="100" fill="#1F4268"/>
+            <g class="sol__ondas">
+              <use href="#onda-sol" y="291"/>
+              <use href="#onda-sol" y="317"/>
+              <use href="#onda-sol" y="343"/>
             </g>
           </svg>
         </div>
@@ -260,8 +282,8 @@
           <p class="lead revelar" style="--atraso:.06s">A luminária âmbar acende enquanto o café está aberto. É só procurar a placa azul, entre a janela de atendimento e a porta.</p>
           <address class="endereco revelar" style="--atraso:.1s">R. Cap. João Pedro, 158<br>Centro · Guaratuba, PR</address>
           <div class="visite__acoes revelar" style="--atraso:.14s">
-            <a class="btn btn--farol" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Cap.%20Jo%C3%A3o%20Pedro%2C%20158%20-%20Centro%2C%20Guaratuba%20-%20PR" target="_blank" rel="noopener" data-mapa>Abrir no mapa <span class="seta" aria-hidden="true">↗</span></a>
-            <button class="btn btn--linha" type="button" data-copiar="R. Cap. João Pedro, 158 - Centro, Guaratuba - PR">Copiar endereço</button>
+            <a class="btn btn--luz" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Cap.%20Jo%C3%A3o%20Pedro%2C%20158%20-%20Centro%2C%20Guaratuba%20-%20PR" target="_blank" rel="noopener" data-mapa>Abrir no mapa <span class="seta" aria-hidden="true">↗</span></a>
+            <button class="btn" type="button" data-copiar="R. Cap. João Pedro, 158 - Centro, Guaratuba - PR">Copiar endereço</button>
           </div>
           <div class="horarios revelar" style="--atraso:.18s">
             <h3 class="horarios__titulo">Horários</h3>
@@ -301,7 +323,7 @@
           <div class="placa">
             <img src="assets/img/logo/logo-vertical-negativo.svg" alt="Placa d’O Farol na fachada" width="265" height="227">
           </div>
-          <p class="status fachada__status" data-status>
+          <p class="status status--placa fachada__status" data-status>
             <span class="status__luz" aria-hidden="true"></span><span data-status-texto>Segunda a sábado, das 8h às 19h</span>
           </p>
         </div>
@@ -311,6 +333,7 @@
 
   <!-- Rodapé -->
   <footer class="rodape">
+    <div class="rodape__faixas" aria-hidden="true"></div>
     <div class="container rodape__grade">
       <img class="rodape__logo" src="assets/img/logo/logo-vertical-negativo.svg" alt="O Farol · Cafeteria &amp; Confeitaria" width="265" height="227" loading="lazy">
       <div class="rodape__texto">

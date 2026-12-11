@@ -1,7 +1,9 @@
 /* O Farol · Cafeteria & Confeitaria
    Landing page feita a partir do Manual da marca v1.1 (dez/2026).
-   Cores, tipografia, grafismos e tom de voz seguem o manual; os fundos
-   pastéis são tons claros derivados da própria paleta. */
+   Cores, tipografia, grafismos, padrões e tom de voz seguem o manual;
+   os fundos pastéis são tons claros derivados da própria paleta.
+   Padrões (Ondas, Faixas, Listras, Sóis) e grafismos (Sol, Feixe de luz,
+   Selo) foram copiados do Figma da identidade visual. */
 
 :root {
   /* Paleta do manual */
@@ -18,8 +20,10 @@
   --leite: #F1E5D6;        /* Café com leite */
   --manteiga: #FBE8C3;     /* Luz do Farol bem clarinha */
   --pessego: #F6D2AE;      /* pôr do sol */
+  --sol-claro: #F4DAA9;    /* Luz do Farol a 35% sobre Areia: o sol do início */
 
   --linha: rgba(14, 34, 56, .12);
+  --linha-grade: rgba(14, 34, 56, .16);
   --texto-suave: var(--azul-mare);
 
   --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
@@ -28,7 +32,6 @@
   --raio: 20px;
   --raio-g: 28px;
   --sombra: 0 1px 2px rgba(14, 34, 56, .05), 0 10px 30px -20px rgba(14, 34, 56, .35);
-  --sombra-hover: 0 2px 4px rgba(14, 34, 56, .05), 0 26px 50px -26px rgba(14, 34, 56, .5);
   --ease: cubic-bezier(.22, .7, .2, 1);
   --topo-h: 76px;
 }
@@ -79,7 +82,6 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .titulo-1 { font-size: clamp(2.05rem, 1.35rem + 2.6vw, 3rem); line-height: 1.16; }
 .display { font-size: clamp(2.6rem, 1.5rem + 4.4vw, 4.5rem); line-height: 1.05; letter-spacing: -.02em; }
 .lead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.2rem); line-height: 1.62; color: var(--texto-suave); max-width: 56ch; }
-.traco { display: block; width: 36px; height: 6px; border-radius: 3px; background: var(--luz); transition: width .45s var(--ease); }
 
 /* Cortes do horizonte (grafismo) */
 .cortes { display: grid; justify-items: center; gap: 8px; }
@@ -88,49 +90,54 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .cortes span:nth-child(3) { width: 56px; height: 4px; }
 .cortes--esquerda { justify-items: start; }
 
-/* Onda (grafismo): linha única para separadores */
-.divisor {
-  height: 12px; opacity: .5;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'%3E%3Cpath d='M0 6c6-4.5 18-4.5 24 0s18 4.5 24 0' fill='none' stroke='%231F4268' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 50% / 48px 12px;
-}
-@keyframes deriva { to { background-position-x: 48px; } }
-@media (prefers-reduced-motion: no-preference) { .divisor--anima { animation: deriva 5s linear infinite; } }
+/* Ondas (padrão do manual): o mar se mexe devagar */
+@keyframes mar { to { transform: translateX(100px); } }
 
 /* ---------- Botões ---------- */
+/* Botão de verdade: tem corpo, borda e uma base que afunda quando você aperta. */
 .btn {
-  --btn-bg: transparent;
-  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
-  min-height: 52px; padding: 0 1.6em;
-  border: 1.5px solid transparent; border-radius: 999px;
-  background: var(--btn-bg);
+  --btn-bg: var(--areia-clara);
+  --btn-bg-hover: var(--branco);
+  --btn-cor: var(--azul-farol);
+  --btn-borda: var(--azul-farol);
+  --btn-base: var(--azul-farol);
+  --btn-alt: 5px;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 54px; padding: 0 1.45em; margin-bottom: var(--btn-alt);
+  border: 2px solid var(--btn-borda); border-radius: 14px;
+  background: var(--btn-bg); color: var(--btn-cor);
+  box-shadow: 0 var(--btn-alt) 0 var(--btn-base);
   font-family: var(--fonte-texto); font-weight: 700; font-size: 1rem; letter-spacing: .01em; line-height: 1;
   text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
-.btn--farol { --btn-bg: var(--azul-farol); color: var(--areia); }
-.btn--farol:hover { --btn-bg: var(--azul-mare); box-shadow: 0 14px 26px -16px rgba(14, 34, 56, .7); }
-.btn--linha { border-color: rgba(14, 34, 56, .32); color: var(--azul-farol); }
-.btn--linha:hover { --btn-bg: rgba(255, 255, 255, .7); border-color: var(--azul-farol); }
-.btn--luz { --btn-bg: var(--luz); color: var(--azul-farol); }
-.btn--luz:hover { --btn-bg: #F6C460; box-shadow: 0 12px 24px -16px rgba(110, 75, 51, .7); }
-.btn--pequeno { min-height: 42px; padding: 0 1.15em; font-size: .9375rem; }
+.btn:hover { background: var(--btn-bg-hover); transform: translateY(-2px); box-shadow: 0 calc(var(--btn-alt) + 2px) 0 var(--btn-base); }
+.btn:active { transform: translateY(var(--btn-alt)); box-shadow: 0 0 0 var(--btn-base); transition-duration: .06s; }
+.btn:focus-visible { outline-offset: 5px; }
+.btn--luz { --btn-bg: var(--luz); --btn-bg-hover: #F6C35D; }
+.btn--farol { --btn-bg: var(--azul-farol); --btn-bg-hover: var(--azul-mare); --btn-cor: var(--areia); --btn-borda: #050D17; --btn-base: #050D17; }
+.btn--pequeno { --btn-alt: 4px; min-height: 42px; padding: 0 1.05em; border-radius: 11px; font-size: .9375rem; }
 .btn .seta { display: inline-block; transition: transform .25s var(--ease); }
 .btn:hover .seta { transform: translateX(3px); }
+/* Em fundo Azul Farol, a borda e a base viram âmbar queimado */
+.no-escuro .btn--luz { --btn-borda: #9E6B12; --btn-base: #9E6B12; }
 
 /* ---------- Status "a luz tá acesa" ---------- */
 .status {
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 8px 16px 8px 13px; border-radius: 999px;
-  background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px var(--linha);
-  font-size: .875rem; font-weight: 500; line-height: 1.3; color: var(--azul-farol);
+  font-size: .9375rem; font-weight: 500; line-height: 1.3; color: var(--azul-farol);
+}
+.status--placa {
+  padding: 9px 16px 9px 13px; border-radius: 12px;
+  background: var(--areia-clara); box-shadow: inset 0 0 0 1.5px rgba(14, 34, 56, .2);
 }
 .status__luz { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #A9B3BF; transition: background-color .5s, box-shadow .5s; }
 .is-aberto .status__luz { background: var(--luz); box-shadow: 0 0 0 4px rgba(242, 180, 64, .22), 0 0 12px 2px rgba(242, 180, 64, .65); }
 @keyframes pulsar { 50% { box-shadow: 0 0 0 7px rgba(242, 180, 64, .1), 0 0 20px 4px rgba(242, 180, 64, .45); } }
 @media (prefers-reduced-motion: no-preference) { .is-aberto .status__luz { animation: pulsar 2.6s ease-in-out infinite; } }
-.status--mini { padding: 6px 12px 6px 10px; font-size: .8125rem; background: transparent; box-shadow: none; }
+.status--mini { padding: 6px 12px 6px 10px; font-size: .8125rem; }
 
 /* ---------- Topo ---------- */
 .topo {
@@ -148,7 +155,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .js .topo:not(.mostra-logo) .topo__logo { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 .topo__nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .topo__nav a:not(.btn) {
-  position: relative; padding: 10px 14px; border-radius: 999px;
+  position: relative; padding: 10px 14px; border-radius: 10px;
   font-weight: 500; font-size: .96875rem; text-decoration: none;
   transition: background-color .2s var(--ease);
 }
@@ -159,11 +166,15 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 }
 .topo__nav-cardapio { display: none; }
 .topo__acoes { display: flex; align-items: center; gap: 8px; }
+.topo__cardapio { margin-top: 4px; }
 .topo__menu {
-  display: none; align-items: center; gap: 10px; min-height: 42px; padding: 0 16px 0 14px;
-  border: 1.5px solid rgba(14, 34, 56, .25); border-radius: 999px; background: transparent;
-  font-weight: 700; font-size: .9375rem; cursor: pointer;
+  display: none; align-items: center; gap: 10px; min-height: 42px; padding: 0 14px 0 12px; margin-bottom: 4px;
+  border: 2px solid var(--azul-farol); border-radius: 11px; background: var(--areia-clara);
+  box-shadow: 0 4px 0 var(--azul-farol);
+  font-weight: 700; font-size: .9375rem; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease);
 }
+.topo__menu:active, .topo.is-aberto .topo__menu { transform: translateY(4px); box-shadow: 0 0 0 var(--azul-farol); }
 .topo__menu-icone { position: relative; width: 16px; height: 10px; }
 .topo__menu-icone span { position: absolute; left: 0; width: 16px; height: 2px; border-radius: 1px; background: currentColor; transition: transform .3s var(--ease), top .3s var(--ease); }
 .topo__menu-icone span:first-child { top: 0; }
@@ -171,26 +182,65 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .topo.is-aberto .topo__menu-icone span:first-child { top: 4px; transform: rotate(45deg); }
 .topo.is-aberto .topo__menu-icone span:last-child { top: 4px; transform: rotate(-45deg); }
 
-/* ---------- Início ---------- */
+/* ---------- Início: o sol se pondo no mar ---------- */
+/* Desenho feito com o grafismo Sol (círculo cortado + dois reflexos)
+   e o padrão Ondas do manual, em Azul Maré. */
 .hero {
+  --tela: 100vh;
+  --mar-h: clamp(110px, 20vh, 240px);
+  --ceu: calc(var(--tela) - var(--topo-h) - var(--mar-h));
+  --sol-r: clamp(150px, min(30vw, var(--ceu) * .64), 460px);
+  --logo-w: clamp(200px, min(19vw, 27vh), 270px);
+  /* O conteúdo fica centrado dentro do sol; se não couber, sobe para o céu
+     (a estimativa de altura é o logo + ~270px de texto e botões). */
+  --topo-sol: calc(var(--tela) - var(--mar-h) - 1.42 * var(--sol-r));
+  --topo-conteudo: calc(var(--tela) - var(--mar-h) - 24px - var(--logo-w) - 270px);
   position: relative; isolation: isolate; overflow: hidden;
-  display: grid; place-items: center; text-align: center;
-  min-height: 100vh; min-height: 100svh;
-  padding: calc(var(--topo-h) + 32px) 0 120px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  min-height: var(--tela);
+  padding: max(calc(var(--topo-h) + 12px), min(var(--topo-sol), var(--topo-conteudo))) 0 calc(var(--mar-h) + 24px);
   background: var(--areia);
 }
-.hero__luz {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(640px circle at var(--luz-x, 72%) var(--luz-y, 26%), rgba(242, 180, 64, .2), rgba(242, 180, 64, .07) 40%, transparent 66%);
+@supports (height: 100svh) { .hero { --tela: 100svh; } }
+.hero__cena { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero__sol {
+  position: absolute; left: 50%; bottom: calc(var(--mar-h) - .58 * var(--sol-r));
+  width: calc(2 * var(--sol-r)); height: calc(2 * var(--sol-r)); margin-left: calc(-1 * var(--sol-r));
+  border-radius: 50%; background: var(--sol-claro);
 }
+.mar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--mar-h); overflow: hidden; background: var(--azul-mare); }
+.mar__reflexo {
+  position: absolute; left: 50%; top: calc(.12 * var(--sol-r));
+  width: calc(1.672 * var(--sol-r)); height: calc(.12 * var(--sol-r)); margin-left: calc(-.836 * var(--sol-r));
+  background: var(--sol-claro); opacity: .92; clip-path: polygon(0 0, 100% 0, 91.5% 100%, 8.5% 100%);
+}
+.mar__reflexo--2 {
+  top: calc(.31 * var(--sol-r));
+  width: calc(1.2 * var(--sol-r)); height: calc(.07 * var(--sol-r)); margin-left: calc(-.6 * var(--sol-r));
+  clip-path: polygon(0 0, 100% 0, 86.3% 100%, 13.7% 100%);
+}
+@keyframes brilho { 50% { transform: scaleX(.94); opacity: .8; } }
+.mar__ondas {
+  position: absolute; top: 0; bottom: 0; left: -100px; right: -100px;
+  background: url("../img/padroes/onda-linha.svg") repeat 0 9px / 100px 60px;
+}
+.mar__ondas--2 { background-position: 0 39px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mar__ondas { animation: mar 9s linear infinite; }
+  .mar__ondas--2 { animation-duration: 6s; }
+  .mar__reflexo { animation: brilho 5s ease-in-out infinite; }
+  .mar__reflexo--2 { animation-delay: -2.5s; }
+  .hero.is-fora .mar__ondas, .hero.is-fora .mar__reflexo { animation-play-state: paused; }
+}
+
 .hero__inner { display: flex; flex-direction: column; align-items: center; }
 /* Área de proteção: espaço livre >= altura do "O" do logo (~16% da largura) */
-.hero__logo { --logo-w: clamp(210px, 22vw, 287px); margin: calc(var(--logo-w) * .17) 0; }
+.hero__logo { margin: 0 0 calc(var(--logo-w) * .16); }
 .hero__logo img { width: var(--logo-w); }
 .hero__assinatura { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.5rem); line-height: 1.2; letter-spacing: -.012em; }
-.hero__texto { max-width: 46ch; margin: 16px auto 34px; color: var(--texto-suave); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); }
-.hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.hero__divisor { position: absolute; left: 0; right: 0; bottom: 44px; }
+.hero__texto { max-width: 60ch; margin: 10px auto 28px; color: var(--texto-suave); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); text-wrap: balance; }
+.hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.hero__status { margin-top: 18px; }
 
 /* ---------- Seções ---------- */
 .secao { position: relative; padding: clamp(84px, 10vw, 140px) 0; }
@@ -200,75 +250,118 @@ html:not(.js) [data-bg="leite"] { background: var(--leite); }
 html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .secao__topo { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 20px 64px; margin-bottom: 52px; }
 
-.cartao {
-  background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra);
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
-}
-.cartao:hover { transform: translateY(-6px); box-shadow: var(--sombra-hover); }
-
 /* ---------- A casa ---------- */
 .casa__intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 24px 64px; margin-bottom: 52px; }
 .conceito {
-  position: relative; overflow: hidden;
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px 64px;
-  padding: clamp(36px, 5.5vw, 72px); padding-bottom: clamp(72px, 8vw, 104px);
+  display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 48px 64px;
+  padding: clamp(36px, 5.5vw, 72px);
   border-radius: var(--raio-g); background: var(--azul-farol); color: var(--areia);
 }
 .conceito__titulo { font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem); line-height: 1.1; letter-spacing: -.015em; }
-.conceito__texto { display: grid; gap: 14px; color: rgba(245, 238, 226, .86); font-size: 1.0625rem; }
-.conceito__cortes { position: absolute; left: clamp(36px, 5.5vw, 72px); bottom: clamp(30px, 4vw, 44px); justify-items: start; }
-.valores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
-.valor { padding: 30px 26px 32px; }
-.valor h3 { margin: 20px 0 8px; font-size: 1.375rem; }
+.conceito__texto { display: grid; gap: 14px; max-width: 52ch; margin-top: 22px; color: rgba(245, 238, 226, .86); font-size: 1.0625rem; }
+.conceito__cortes { margin-top: 36px; }
+
+/* Foto real da janela de atendimento, com o Selo da marca colado */
+.polaroide {
+  position: relative; justify-self: center; width: min(100%, 330px); margin: 0;
+  padding: 12px 12px 0; border-radius: 3px; background: var(--areia-clara);
+  box-shadow: 0 28px 50px -28px rgba(0, 0, 0, .7);
+  transform: rotate(2.5deg);
+  transition: transform .6s var(--ease);
+}
+.polaroide__foto { width: 100%; border-radius: 2px; }
+.polaroide figcaption { padding: 12px 6px 16px; font-family: var(--fonte-titulo); font-size: 1rem; line-height: 1.35; color: var(--azul-farol); text-align: center; text-wrap: balance; }
+.polaroide__selo {
+  position: absolute; left: -44px; bottom: 56px; width: 108px; height: 108px;
+  border-radius: 50%; box-shadow: 0 0 0 4px var(--areia-clara), 0 16px 26px -14px rgba(0, 0, 0, .6);
+  transform: rotate(-14deg); transition: transform .8s var(--ease);
+}
+.polaroide:hover { transform: rotate(0deg) translateY(-4px); }
+.polaroide:hover .polaroide__selo { transform: rotate(6deg) scale(1.04); }
+
+/* Valores: o sol pousado na linha do horizonte */
+.valores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 40px; margin-top: 72px; }
+.valor { position: relative; padding-top: 24px; border-top: 2px solid var(--azul-farol); }
+.valor::before {
+  content: ""; position: absolute; left: 0; top: -21px; width: 30px; height: 28.5px;
+  background: url("../img/grafismos/sol.svg") no-repeat 0 0 / 100% 100%;
+  transition: transform .5s var(--ease);
+}
+.valor:hover::before { transform: translateX(6px); }
+.valor h3 { margin-bottom: 8px; font-size: 1.375rem; }
 .valor p { font-size: .9688rem; line-height: 1.55; color: var(--texto-suave); }
-.valor:hover .traco { width: 64px; }
 
 /* ---------- O que tem aqui ---------- */
-.servicos__grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.servico {
-  display: flex; flex-direction: column; gap: 6px; padding: 30px 24px 28px;
-  border-radius: var(--raio); background: rgba(255, 255, 255, .86); box-shadow: var(--sombra);
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease), background-color .45s var(--ease);
+/* Como um quadro de cardápio: linhas finas, sem cartões */
+.servicos__grade {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--azul-farol); border-bottom: 2px solid var(--azul-farol);
 }
-.servico:hover { transform: translateY(-6px); box-shadow: var(--sombra-hover); background: var(--branco); }
-.servico__icone { display: flex; align-items: flex-end; height: 64px; margin-bottom: 14px; }
+.servico {
+  display: flex; flex-direction: column; gap: 6px; padding: 30px 26px 32px;
+  border-right: 1px solid var(--linha-grade); border-bottom: 1px solid var(--linha-grade);
+  transition: background-color .35s var(--ease);
+}
+.servico:nth-child(4n) { border-right: 0; }
+.servico:nth-child(n+5) { border-bottom: 0; }
+.servico:hover { background: rgba(255, 255, 255, .62); }
+.servico__icone { display: flex; align-items: flex-end; height: 56px; margin-bottom: 14px; }
 .servico__icone img { transition: transform .5s var(--ease); }
 .servico:hover .servico__icone img { transform: translateY(-4px) rotate(-5deg); }
 .servico h3 { font-weight: 400; font-size: 1.3rem; line-height: 1.3; }
 .servico p { font-size: .9375rem; line-height: 1.55; color: var(--texto-suave); }
 
 /* ---------- Vitrine ---------- */
+.vitrine { padding-top: clamp(124px, 13vw, 176px); }
+/* Toldo com o padrão Listras do farol ("toldo e detalhes de vitrine") */
+.toldo {
+  position: absolute; top: 0; left: 0; right: 0; height: 72px;
+  background: var(--areia) url("../img/padroes/listras.svg") repeat-x 0 0 / 56px 97px;
+  box-shadow: inset 0 7px 0 var(--azul-farol);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 14px) no-repeat, radial-gradient(circle at 14px 0, #000 13.5px, transparent 14px) left bottom / 28px 14px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 14px) no-repeat, radial-gradient(circle at 14px 0, #000 13.5px, transparent 14px) left bottom / 28px 14px repeat-x;
+  transform-origin: top;
+}
 .vitrine__topo { margin-bottom: 36px; grid-template-columns: 1fr auto; }
 .vitrine__lead { margin-top: 16px; }
 .filtros { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+/* Filtros são teclas: a escolhida fica afundada */
 .filtro {
-  display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px;
-  border: 0; border-radius: 999px; background: rgba(255, 255, 255, .78); box-shadow: inset 0 0 0 1px var(--linha);
-  font-weight: 500; font-size: .9375rem; cursor: pointer;
-  transition: background-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease);
+  --alt: 4px;
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; margin-bottom: var(--alt);
+  border: 2px solid var(--azul-farol); border-radius: 12px;
+  background: var(--areia-clara); color: var(--azul-farol);
+  box-shadow: 0 var(--alt) 0 var(--azul-farol);
+  font-weight: 700; font-size: .9375rem; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
 }
 .filtro:has(.selo) { padding-left: 11px; }
-.filtro:hover { background: var(--branco); transform: translateY(-1px); }
-.filtro[aria-pressed="true"] { background: var(--azul-farol); color: var(--areia); box-shadow: none; }
+.filtro:hover { background: var(--branco); }
+.filtro:active, .filtro[aria-pressed="true"] { transform: translateY(var(--alt)); box-shadow: 0 0 0 var(--azul-farol); }
+.filtro[aria-pressed="true"] { background: var(--azul-farol); color: var(--areia); cursor: default; }
 .vitrine__aviso { min-height: 1.6em; margin-bottom: 18px; font-size: .9375rem; color: var(--texto-suave); }
 
 .selo { display: inline-block; flex: none; width: 22px; height: 22px; vertical-align: middle; }
 .selo img { width: 100%; height: 100%; }
 .selo--grande { width: 48px; height: 48px; }
 
-.vitrine__grade { display: grid; grid-template-columns: minmax(280px, .78fr) 1.6fr; align-items: start; gap: 24px; }
+.vitrine__grade { display: grid; grid-template-columns: minmax(280px, .8fr) 1.6fr; align-items: start; gap: 24px; }
+/* Bolo do dia: cartão Areia sobre o padrão Ondas, como no post do manual */
 .bolo {
   position: sticky; top: calc(var(--topo-h) + 24px);
-  display: grid; gap: 0; padding: clamp(30px, 3.4vw, 40px);
-  border-radius: var(--raio-g); background: var(--areia); box-shadow: inset 0 0 0 1.5px rgba(110, 75, 51, .2);
+  display: grid; gap: 26px; padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.4vw, 28px) clamp(24px, 2.8vw, 32px);
+  border-radius: var(--raio-g);
+  background: var(--azul-mare) url("../img/padroes/ondas.svg") repeat 0 4px / 100px 30px;
 }
-.bolo__selo { position: absolute; top: 26px; right: 26px; }
-.bolo__sobrelinha { margin-bottom: 16px; letter-spacing: .3em; }
-.bolo__titulo { padding-right: 56px; font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.35rem); line-height: 1.12; }
-.bolo__meta { margin: 14px 0 30px; color: var(--texto-suave); font-size: 1.0625rem; }
-.bolo__botao { margin-top: 34px; justify-self: start; }
+.bolo__cartao { position: relative; padding: clamp(24px, 2.6vw, 30px); border-radius: 16px; background: var(--areia); }
+.bolo__selo { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; }
+.bolo__sobrelinha { margin-bottom: 18px; padding-right: 48px; letter-spacing: .3em; }
+.bolo__titulo { font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(1.65rem, 1.3rem + 1vw, 2.1rem); line-height: 1.12; text-wrap: balance; }
+.bolo__meta { margin-top: 12px; color: var(--texto-suave); font-size: 1rem; text-wrap: pretty; }
+.bolo__botao { justify-self: start; }
 
-.lista { padding: clamp(26px, 4vw, 48px); border-radius: var(--raio-g); background: var(--branco); box-shadow: var(--sombra); }
+.lista { padding: clamp(26px, 4vw, 48px); border-radius: var(--raio-g); background: var(--branco); box-shadow: 0 0 0 1.5px var(--linha); }
 .grupo + .grupo { margin-top: 40px; }
 .grupo__titulo { font-size: 1.75rem; }
 .grupo__titulo::after { content: ""; display: block; width: 36px; height: 4px; margin: 12px 0 6px; border-radius: 2px; background: var(--luz); }
@@ -292,34 +385,45 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .hora__grade { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px 64px; }
 .hora__texto .lead { margin-top: 22px; }
 .hora__sol {
+  position: relative; overflow: hidden;
   display: grid; place-items: center; aspect-ratio: 1 / .92; padding: 9% 7% 4%;
   border-radius: var(--raio-g); background: var(--azul-farol);
   box-shadow: 0 40px 80px -50px rgba(14, 34, 56, .8);
 }
 .sol { width: 100%; overflow: visible; }
+@keyframes mar-sol { to { transform: translateX(87px); } }
+@media (prefers-reduced-motion: no-preference) { .sol__ondas { animation: mar-sol 8s linear infinite; } }
+/* Contagem: o Feixe de luz destaca a Hora do Farol, como pede o manual */
 .contagem {
-  display: inline-grid; gap: 4px; min-width: min(100%, 380px); margin-top: 34px; padding: 22px 26px 24px;
-  border-radius: var(--raio); background: rgba(255, 255, 255, .82); box-shadow: var(--sombra);
-  transition: box-shadow .5s var(--ease), background-color .5s var(--ease);
+  display: inline-grid; gap: 4px; min-width: min(100%, 380px); margin-top: 34px; padding: 20px 24px 22px;
+  border: 2px solid var(--azul-farol); border-radius: 16px; background: var(--areia-clara);
+  transition: background-color .5s var(--ease);
 }
-.contagem__rotulo { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave); }
+.contagem__rotulo { display: flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave); }
+.contagem__rotulo::before {
+  content: ""; flex: none; width: 30px; height: 15px; background: var(--luz);
+  -webkit-mask: url("../img/grafismos/feixe.svg") no-repeat 0 50% / contain;
+          mask: url("../img/grafismos/feixe.svg") no-repeat 0 50% / contain;
+}
 .contagem__valor { font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.3rem); line-height: 1.15; }
 .contagem__sub { font-size: .9375rem; color: var(--texto-suave); }
-.contagem.is-agora { background: var(--branco); box-shadow: 0 0 0 2px var(--luz), 0 0 40px -6px rgba(242, 180, 64, .75); }
+.contagem.is-agora { background: var(--luz); }
+.contagem.is-agora .contagem__rotulo, .contagem.is-agora .contagem__sub { color: var(--azul-farol); }
+.contagem.is-agora .contagem__rotulo::before { background: var(--azul-farol); }
 
 /* ---------- Visite ---------- */
 .visite__grade { display: grid; grid-template-columns: 1fr minmax(300px, 420px); align-items: center; gap: 56px 80px; }
 .visite__texto .lead { margin-top: 18px; }
 .endereco { margin: 30px 0 22px; font-style: normal; font-family: var(--fonte-titulo); font-size: 1.55rem; line-height: 1.35; }
-.visite__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
-.horarios { max-width: 470px; margin-top: 44px; }
+.visite__acoes { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.horarios { max-width: 470px; margin-top: 40px; }
 .horarios__titulo { margin-bottom: 10px; font-size: 1.5rem; }
 .horarios__lista li {
   display: flex; justify-content: space-between; gap: 16px; padding: 9px 14px; margin: 0 -14px;
   border-radius: 12px; font-size: 1rem; transition: background-color .3s var(--ease);
 }
 .horarios__lista li span:last-child { color: var(--texto-suave); }
-.horarios__lista li.is-hoje { background: var(--branco); box-shadow: var(--sombra); font-weight: 700; }
+.horarios__lista li.is-hoje { background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--linha); font-weight: 700; }
 .horarios__lista li.is-hoje span:first-child::after { content: " · hoje"; font-weight: 500; color: var(--texto-suave); }
 .horarios__farol { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .9375rem; color: var(--texto-suave); }
 
@@ -342,7 +446,12 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .fachada__status { margin-top: 26px; }
 
 /* ---------- Rodapé ---------- */
-.rodape { position: relative; overflow: hidden; padding-top: clamp(72px, 9vw, 112px); background: var(--azul-farol); color: var(--areia); }
+.rodape { position: relative; overflow: hidden; padding-top: clamp(104px, 12vw, 144px); background: var(--azul-farol); color: var(--areia); }
+/* Faixas do pôr do sol (28/12/16/12/6 do padrão, a 62,5%): o dia acaba e a noite começa no rodapé */
+.rodape__faixas {
+  position: absolute; top: 0; left: 0; right: 0; height: 47px;
+  background: linear-gradient(var(--luz) 0 17.5px, transparent 0 25px, var(--luz) 0 35px, transparent 0 42.5px, var(--luz) 0 46.25px, transparent 0);
+}
 .rodape :focus-visible { outline-color: var(--luz); }
 .rodape__grade { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 40px 72px; }
 .rodape__logo { width: 186px; margin: 8px; }
@@ -352,16 +461,14 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .rodape__links a { font-weight: 500; text-decoration: none; color: var(--areia); transition: color .2s; }
 .rodape__links a:hover { color: var(--luz); }
 .rodape__pe { margin-top: 56px; padding: 22px 0; border-top: 1px solid rgba(245, 238, 226, .14); font-size: .8125rem; color: rgba(245, 238, 226, .62); }
-.rodape__ondas {
-  height: 132px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18' viewBox='0 0 48 18'%3E%3Cpath d='M0 9c6-4.5 18-4.5 24 0s18 4.5 24 0' fill='none' stroke='%23F5EEE2' stroke-opacity='.3' stroke-width='1.6'/%3E%3C/svg%3E") repeat 0 0 / 48px 18px;
-}
-@media (prefers-reduced-motion: no-preference) { .rodape__ondas { animation: deriva 6s linear infinite; } }
+.rodape__ondas { position: relative; height: 120px; overflow: hidden; }
+.rodape__ondas::before { content: ""; position: absolute; top: 0; bottom: 0; left: -100px; right: -100px; background: url("../img/padroes/ondas.svg") repeat 0 0 / 100px 30px; }
+@media (prefers-reduced-motion: no-preference) { .rodape__ondas::before { animation: mar 9s linear infinite; } }
 
 /* ---------- Aviso (toast) ---------- */
 .aviso {
   position: fixed; left: 50%; bottom: 24px; z-index: 80; max-width: calc(100% - 32px);
-  padding: 12px 20px; border-radius: 999px; background: var(--azul-farol); color: var(--areia);
+  padding: 12px 20px; border-radius: 14px; background: var(--azul-farol); color: var(--areia);
   font-weight: 500; font-size: .9375rem; text-align: center; box-shadow: 0 18px 40px -18px rgba(14, 34, 56, .7);
   opacity: 0; transform: translate(-50%, 16px); pointer-events: none;
   transition: opacity .3s var(--ease), transform .3s var(--ease);
@@ -371,14 +478,23 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 /* ---------- Revelar ao rolar ---------- */
 .js .revelar { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--atraso, 0s); }
 .js .revelar.is-visivel { opacity: 1; transform: none; }
-.js .cartao.revelar.is-visivel, .js .servico.revelar.is-visivel { transition: opacity .8s var(--ease) var(--atraso, 0s), transform .45s var(--ease), box-shadow .45s var(--ease), background-color .45s var(--ease); }
+.js .servico.revelar.is-visivel { transition: opacity .8s var(--ease) var(--atraso, 0s), transform .8s var(--ease) var(--atraso, 0s), background-color .35s var(--ease); }
+.js .polaroide.revelar { transform: translateY(22px) rotate(2.5deg); }
+.js .polaroide.revelar.is-visivel { transform: rotate(2.5deg); transition: opacity .8s var(--ease) var(--atraso, 0s), transform .6s var(--ease); }
+.js .polaroide.revelar.is-visivel:hover { transform: rotate(0deg) translateY(-4px); }
+/* O toldo desenrola quando a vitrine aparece */
+.js .toldo.revelar { opacity: 1; transform: scaleY(.18); transition: transform 1.1s var(--ease); }
+.js .toldo.revelar.is-visivel { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .revelar { opacity: 1; transform: none; transition: none; }
+  .js .polaroide.revelar { transform: rotate(2.5deg); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
 /* ---------- Página do cardápio e 404 ---------- */
-.pagina-capa { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; background: var(--azul-farol); color: var(--areia); }
+.pagina-capa { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; background: var(--azul-farol); color: var(--areia); }
+/* Padrão Sóis ("fundo de stories"), bem de leve */
+.pagina-capa::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("../img/padroes/sois.svg") repeat 0 0 / 88px 152px; opacity: .09; }
 .capa { display: grid; justify-items: center; align-content: center; gap: 0; padding: 72px 24px 56px; text-align: center; }
 .capa__logo { width: clamp(195px, 39vw, 274px); margin: 44px 0; }
 .capa__titulo { max-width: 18ch; margin-top: 44px; font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1.12; color: var(--areia); }
@@ -386,11 +502,16 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .capa__texto a { color: var(--luz); }
 .capa :focus-visible { outline-color: var(--luz); }
 .capa .rodape__ondas { width: 100%; }
+.pagina-capa .btn--luz { --btn-borda: #9E6B12; --btn-base: #9E6B12; }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 1080px) {
   .valores { grid-template-columns: repeat(2, 1fr); }
   .servicos__grade { grid-template-columns: repeat(2, 1fr); }
+  .servico:nth-child(odd) { border-right: 1px solid var(--linha-grade); }
+  .servico:nth-child(even) { border-right: 0; }
+  .servico:nth-child(n+5) { border-bottom: 1px solid var(--linha-grade); }
+  .servico:nth-child(n+7) { border-bottom: 0; }
 }
 @media (max-width: 900px) {
   :root { --topo-h: 68px; }
@@ -404,7 +525,7 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
   .topo.is-aberto .topo__nav { opacity: 1; visibility: visible; transform: none; }
   .topo__nav a:not(.btn) { padding: 14px 16px; font-size: 1.0625rem; border-radius: 14px; }
   .topo__nav a[aria-current="true"]::after { left: auto; right: 18px; top: 50%; bottom: auto; margin: -3px 0 0; }
-  .topo__nav-cardapio { display: inline-flex; margin-top: 8px; }
+  .topo__nav-cardapio { display: inline-flex; margin-top: 10px; }
   .topo__acoes { margin-left: auto; }
   .topo__status { display: none; }
   .topo__menu { display: inline-flex; }
@@ -412,6 +533,7 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 
   .secao__topo, .casa__intro { grid-template-columns: 1fr; }
   .conceito { grid-template-columns: 1fr; }
+  .polaroide { width: min(100% - 40px, 300px); }
   .filtros { justify-content: flex-start; }
   .vitrine__grade { grid-template-columns: 1fr; }
   .bolo { position: relative; top: auto; }
@@ -423,12 +545,19 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 }
 @media (max-width: 560px) {
   .topo__cardapio { display: none; }
-  .valores { grid-template-columns: 1fr; }
-  .servicos__grade { gap: 12px; }
-  .servico { padding: 22px 18px; }
+  .hero { --sol-r: clamp(150px, 46vw, 260px); }
+  .hero__acoes { align-self: stretch; flex-wrap: nowrap; }
+  .hero__acoes .btn { flex: 1 1 0; min-width: 0; padding: 0 .8em; }
+  .visite__acoes .btn { flex: 1 1 100%; }
+  .valores { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; }
+  .servico { padding: 22px 16px 24px; }
   .servico h3 { font-size: 1.15rem; }
-  .hero__acoes .btn, .visite__acoes .btn { flex: 1 1 100%; }
-  .hero { padding-bottom: 104px; }
+  .polaroide__selo { left: -30px; width: 92px; height: 92px; }
+  .toldo { height: 60px; }
   .item__nome { font-size: 1.2rem; }
   .horarios__lista li { font-size: .9688rem; }
+}
+@media (max-width: 359px) {
+  .hero__acoes { flex-wrap: wrap; }
+  .hero__acoes .btn { flex-basis: 100%; }
 }

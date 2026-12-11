@@ -216,38 +216,10 @@
     $$('.revelar').forEach((el) => el.classList.add('is-visivel'));
   }
 
-  /* ---------- Início: uma luz quente que acompanha o cursor ---------- */
+  /* ---------- Início: o mar só se mexe enquanto está na tela ---------- */
   const hero = $('.hero');
-  const luz = $('.hero__luz');
-  if (hero && luz && !movimentoReduzido) {
-    let alvoX = 0.72, alvoY = 0.26, x = alvoX, y = alvoY, seguindo = false, raf = 0;
-    const t0 = performance.now();
-    const passo = (agoraMs) => {
-      if (!seguindo) {
-        const s = (agoraMs - t0) / 1000;
-        alvoX = 0.5 + Math.cos(s * 0.22) * 0.3;
-        alvoY = 0.36 + Math.sin(s * 0.31) * 0.16;
-      }
-      x += (alvoX - x) * 0.05;
-      y += (alvoY - y) * 0.05;
-      luz.style.setProperty('--luz-x', `${(x * 100).toFixed(2)}%`);
-      luz.style.setProperty('--luz-y', `${(y * 100).toFixed(2)}%`);
-      raf = requestAnimationFrame(passo);
-    };
-    hero.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = hero.getBoundingClientRect();
-      alvoX = (e.clientX - r.left) / r.width;
-      alvoY = (e.clientY - r.top) / r.height;
-      seguindo = true;
-    });
-    hero.addEventListener('pointerleave', () => { seguindo = false; });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !raf) raf = requestAnimationFrame(passo);
-        if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
-      }).observe(hero);
-    } else raf = requestAnimationFrame(passo);
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => hero.classList.toggle('is-fora', !e.isIntersecting)).observe(hero);
   }
 
   /* ---------- Hora do Farol: o sol se põe enquanto você rola ---------- */
