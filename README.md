@@ -18,9 +18,18 @@ Os horários também estão escritos no `index.html` (tabela de horários, rodap
 
 `https://ananespolo.github.io/o-farol/cardapio/` redireciona para o `cardapioUrl`. Use esse endereço no QR code das mesas: se o cardápio mudar de lugar, basta trocar o link no `config.js` e o QR continua valendo.
 
+## Logo, ícones e selos
+
+Os SVGs em `assets/img/` foram exportados do arquivo "O Farol — Identidade Visual" no Figma:
+
+- `logo/`: componentes "Logo final · Assinatura" e "Logo final · Símbolo"
+- `icones/`: os 8 ícones da etapa "9.2 Ícones"
+- `selos/`: componentes "Selo / … · Ícone"
+
+Na exportação, só os fundos dos quadros do Figma foram retirados e o enquadramento foi ajustado ao desenho. Os traços são os originais. O favicon e a imagem de compartilhamento (`assets/img/og-image.png`) foram gerados a partir desses SVGs.
+
 ## Pendências
 
-- Trocar os PNGs de logo, ícones e selos (recortados do manual em PDF) pelos arquivos originais do Figma, em SVG.
 - Os itens da vitrine são exemplos tirados do manual; ajustar com o cardápio real.
 - Adicionar Instagram e WhatsApp quando existirem.
 

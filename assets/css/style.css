@@ -144,7 +144,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 }
 .topo__inner { height: 100%; display: flex; align-items: center; gap: 20px; }
 .topo__logo { flex: none; border-radius: 8px; transition: opacity .4s var(--ease), transform .4s var(--ease); }
-.topo__logo img { width: 168px; }
+.topo__logo img { width: 162px; }
 .js .topo:not(.mostra-logo) .topo__logo { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 .topo__nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .topo__nav a:not(.btn) {
@@ -185,7 +185,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 }
 .hero__inner { display: flex; flex-direction: column; align-items: center; }
 /* Área de proteção: espaço livre >= altura do "O" do logo (~16% da largura) */
-.hero__logo { --logo-w: clamp(220px, 23vw, 300px); margin: calc(var(--logo-w) * .17) 0; }
+.hero__logo { --logo-w: clamp(210px, 22vw, 287px); margin: calc(var(--logo-w) * .17) 0; }
 .hero__logo img { width: var(--logo-w); }
 .hero__assinatura { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.5rem); line-height: 1.2; letter-spacing: -.012em; }
 .hero__texto { max-width: 46ch; margin: 16px auto 34px; color: var(--texto-suave); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); }
@@ -252,10 +252,9 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .filtro[aria-pressed="true"] { background: var(--azul-farol); color: var(--areia); box-shadow: none; }
 .vitrine__aviso { min-height: 1.6em; margin-bottom: 18px; font-size: .9375rem; color: var(--texto-suave); }
 
-.selo { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--luz); vertical-align: middle; }
-.selo img { width: 14px; height: 14px; }
+.selo { display: inline-block; flex: none; width: 22px; height: 22px; vertical-align: middle; }
+.selo img { width: 100%; height: 100%; }
 .selo--grande { width: 48px; height: 48px; }
-.selo--grande img { width: 30px; height: 30px; }
 
 .vitrine__grade { display: grid; grid-template-columns: minmax(280px, .78fr) 1.6fr; align-items: start; gap: 24px; }
 .bolo {
@@ -282,7 +281,6 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 .legenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: .8125rem; color: var(--texto-suave); }
 .legenda > span { display: inline-flex; align-items: center; gap: 7px; }
 .legenda .selo { width: 18px; height: 18px; }
-.legenda .selo img { width: 11px; height: 11px; }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: var(--ease); }
 
 /* ---------- Hora do Farol ---------- */
@@ -340,14 +338,14 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
   /* moldura Areia, como na fachada */
   box-shadow: inset 0 0 0 12px var(--azul-farol), inset 0 0 0 14.5px var(--areia), 0 36px 60px -34px rgba(14, 34, 56, .75);
 }
-.placa img { width: 66%; }
+.placa img { width: 64.5%; }
 .fachada__status { margin-top: 26px; }
 
 /* ---------- Rodapé ---------- */
 .rodape { position: relative; overflow: hidden; padding-top: clamp(72px, 9vw, 112px); background: var(--azul-farol); color: var(--areia); }
 .rodape :focus-visible { outline-color: var(--luz); }
 .rodape__grade { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 40px 72px; }
-.rodape__logo { width: 190px; margin: 8px; }
+.rodape__logo { width: 186px; margin: 8px; }
 .rodape__texto { display: grid; gap: 6px; color: rgba(245, 238, 226, .8); }
 .rodape__assinatura { margin-bottom: 8px; font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem); line-height: 1.15; color: var(--areia); }
 .rodape__links { display: grid; gap: 10px; justify-items: start; }
@@ -382,7 +380,7 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 /* ---------- Página do cardápio e 404 ---------- */
 .pagina-capa { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; background: var(--azul-farol); color: var(--areia); }
 .capa { display: grid; justify-items: center; align-content: center; gap: 0; padding: 72px 24px 56px; text-align: center; }
-.capa__logo { width: clamp(200px, 40vw, 280px); margin: 44px 0; }
+.capa__logo { width: clamp(195px, 39vw, 274px); margin: 44px 0; }
 .capa__titulo { max-width: 18ch; margin-top: 44px; font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1.12; color: var(--areia); }
 .capa__texto { max-width: 46ch; margin: 18px 0 34px; color: rgba(245, 238, 226, .84); }
 .capa__texto a { color: var(--luz); }
@@ -410,7 +408,7 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
   .topo__acoes { margin-left: auto; }
   .topo__status { display: none; }
   .topo__menu { display: inline-flex; }
-  .topo__logo img { width: 150px; }
+  .topo__logo img { width: 144px; }
 
   .secao__topo, .casa__intro { grid-template-columns: 1fr; }
   .conceito { grid-template-columns: 1fr; }
