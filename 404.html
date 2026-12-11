@@ -1,27 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Segurança: esta página não roda nenhum script e nada é carregado de fora (veja o README) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <title>Página não encontrada · Cafeteria O Farol</title>
-  <meta name="theme-color" content="#0E2238">
+  <title>Cafeteria O Farol · novo endereço</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/png" sizes="48x48" href="/cafeteria-o-farol/favicon-48.png">
-  <link rel="preload" href="/cafeteria-o-farol/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/cafeteria-o-farol/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/cafeteria-o-farol/assets/css/style.css?v=10">
+  <script>
+    // Qualquer página do endereço antigo (/cafeteria-o-farol/cardapio/, do QR code, por exemplo) vai para a mesma página no novo
+    var resto = location.pathname.replace(/^\/cafeteria-o-farol\/?/, '');
+    location.replace('https://cafeteria-o-farol.github.io/' + resto + location.search + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://cafeteria-o-farol.github.io/">
 </head>
-<body class="pagina-capa">
-  <main class="capa">
-    <p class="sobrelinha sobrelinha--luz">Página não encontrada</p>
-    <img class="capa__logo" src="/cafeteria-o-farol/assets/img/logo/logo-vertical-negativo.svg" alt="Cafeteria O Farol" width="265" height="227">
-    <div class="cortes" aria-hidden="true"><span></span><span></span><span></span></div>
-    <h1 class="capa__titulo">Essa página saiu da rota.</h1>
-    <p class="capa__texto">Sem problema: a luz continua acesa no início.</p>
-    <a class="btn btn--luz" href="/cafeteria-o-farol/">Voltar para o início</a>
-  </main>
-  <div class="rodape__ondas" aria-hidden="true"></div>
+<body>
+  <p>O site da Cafeteria O Farol mudou de endereço: <a href="https://cafeteria-o-farol.github.io/">cafeteria-o-farol.github.io</a></p>
 </body>
 </html>
