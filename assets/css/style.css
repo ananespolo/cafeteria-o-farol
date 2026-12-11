@@ -20,7 +20,6 @@
   --leite: #F1E5D6;        /* Café com leite */
   --manteiga: #FBE8C3;     /* Luz do Farol bem clarinha */
   --pessego: #F6D2AE;      /* pôr do sol */
-  --sol-claro: #F4DAA9;    /* Luz do Farol a 35% sobre Areia: o sol do início */
 
   --linha: rgba(14, 34, 56, .12);
   --linha-grade: rgba(14, 34, 56, .16);
@@ -101,14 +100,14 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
   --btn-cor: var(--azul-farol);
   --btn-borda: var(--azul-farol);
   --btn-base: var(--azul-farol);
-  --btn-alt: 5px;
+  --btn-alt: 4px;
   position: relative;
-  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
-  min-height: 54px; padding: 0 1.45em; margin-bottom: var(--btn-alt);
-  border: 2px solid var(--btn-borda); border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 48px; padding: 0 1.3em; margin-bottom: var(--btn-alt);
+  border: 2px solid var(--btn-borda); border-radius: 12px;
   background: var(--btn-bg); color: var(--btn-cor);
   box-shadow: 0 var(--btn-alt) 0 var(--btn-base);
-  font-family: var(--fonte-texto); font-weight: 700; font-size: 1rem; letter-spacing: .01em; line-height: 1;
+  font-family: var(--fonte-texto); font-weight: 700; font-size: .9375rem; letter-spacing: .01em; line-height: 1;
   text-decoration: none; cursor: pointer; white-space: nowrap;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
   transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
@@ -118,7 +117,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .btn:focus-visible { outline-offset: 5px; }
 .btn--luz { --btn-bg: var(--luz); --btn-bg-hover: #F6C35D; }
 .btn--farol { --btn-bg: var(--azul-farol); --btn-bg-hover: var(--azul-mare); --btn-cor: var(--areia); --btn-borda: #050D17; --btn-base: #050D17; }
-.btn--pequeno { --btn-alt: 4px; min-height: 42px; padding: 0 1.05em; border-radius: 11px; font-size: .9375rem; }
+.btn--pequeno { --btn-alt: 3px; min-height: 40px; padding: 0 1em; border-radius: 10px; font-size: .875rem; }
 .btn .seta { display: inline-block; transition: transform .25s var(--ease); }
 .btn:hover .seta { transform: translateX(3px); }
 /* Em fundo Azul Farol, a borda e a base viram âmbar queimado */
@@ -149,11 +148,12 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
   -webkit-backdrop-filter: saturate(1.3) blur(14px); backdrop-filter: saturate(1.3) blur(14px);
   box-shadow: 0 1px 0 var(--linha);
 }
-.topo__inner { height: 100%; display: flex; align-items: center; gap: 20px; }
-.topo__logo { flex: none; border-radius: 8px; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+/* Logo à esquerda, menu no centro, ações à direita: o menu não sai do lugar quando os outros aparecem */
+.topo__inner { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+.topo__logo { flex: none; justify-self: start; border-radius: 8px; transition: opacity .4s var(--ease), transform .4s var(--ease); }
 .topo__logo img { width: 162px; }
 .js .topo:not(.mostra-logo) .topo__logo { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-.topo__nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.topo__nav { display: flex; align-items: center; gap: 4px; justify-self: center; }
 .topo__nav a:not(.btn) {
   position: relative; padding: 10px 14px; border-radius: 10px;
   font-weight: 500; font-size: .96875rem; text-decoration: none;
@@ -165,16 +165,21 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
   border-radius: 50%; background: var(--luz);
 }
 .topo__nav-cardapio { display: none; }
-.topo__acoes { display: flex; align-items: center; gap: 8px; }
-.topo__cardapio { margin-top: 4px; }
+.topo__acoes { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.topo__cardapio { margin-top: 3px; }
+.topo__status { white-space: nowrap; }
+/* Enquanto o logo grande está na tela, o topo mostra só o menu: o logo é o primeiro a ser visto */
+.topo__status, .topo__cardapio { transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s var(--ease), opacity .4s var(--ease), visibility .4s; }
+.js .topo:not(.mostra-logo) .topo__status,
+.js .topo:not(.mostra-logo) .topo__cardapio { opacity: 0; visibility: hidden; transform: translateY(-6px); }
 .topo__menu {
-  display: none; align-items: center; gap: 10px; min-height: 42px; padding: 0 14px 0 12px; margin-bottom: 4px;
-  border: 2px solid var(--azul-farol); border-radius: 11px; background: var(--areia-clara);
-  box-shadow: 0 4px 0 var(--azul-farol);
-  font-weight: 700; font-size: .9375rem; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  display: none; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px 0 12px; margin-bottom: 3px;
+  border: 2px solid var(--azul-farol); border-radius: 10px; background: var(--areia-clara);
+  box-shadow: 0 3px 0 var(--azul-farol);
+  font-weight: 700; font-size: .875rem; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: transform .15s var(--ease), box-shadow .15s var(--ease);
 }
-.topo__menu:active, .topo.is-aberto .topo__menu { transform: translateY(4px); box-shadow: 0 0 0 var(--azul-farol); }
+.topo__menu:active, .topo.is-aberto .topo__menu { transform: translateY(3px); box-shadow: 0 0 0 var(--azul-farol); }
 .topo__menu-icone { position: relative; width: 16px; height: 10px; }
 .topo__menu-icone span { position: absolute; left: 0; width: 16px; height: 2px; border-radius: 1px; background: currentColor; transition: transform .3s var(--ease), top .3s var(--ease); }
 .topo__menu-icone span:first-child { top: 0; }
@@ -182,44 +187,20 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 .topo.is-aberto .topo__menu-icone span:first-child { top: 4px; transform: rotate(45deg); }
 .topo.is-aberto .topo__menu-icone span:last-child { top: 4px; transform: rotate(-45deg); }
 
-/* ---------- Início: o sol se pondo no mar ---------- */
-/* Desenho feito com o grafismo Sol (círculo cortado + dois reflexos)
-   e o padrão Ondas do manual, em Azul Maré. */
+/* ---------- Início: o logo em primeiro lugar, o mar embaixo ---------- */
+/* O mar é o padrão Ondas do manual, em Azul Maré. */
 .hero {
   --tela: 100vh;
-  --mar-h: clamp(110px, 20vh, 240px);
-  --ceu: calc(var(--tela) - var(--topo-h) - var(--mar-h));
-  --sol-r: clamp(150px, min(30vw, var(--ceu) * .64), 460px);
-  --logo-w: clamp(200px, min(19vw, 27vh), 270px);
-  /* O conteúdo fica centrado dentro do sol; se não couber, sobe para o céu
-     (a estimativa de altura é o logo + ~270px de texto e botões). */
-  --topo-sol: calc(var(--tela) - var(--mar-h) - 1.42 * var(--sol-r));
-  --topo-conteudo: calc(var(--tela) - var(--mar-h) - 24px - var(--logo-w) - 270px);
+  --mar-h: clamp(96px, 17vh, 200px);
+  --logo-w: clamp(220px, min(24vw, 36vh), 340px);
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
   min-height: var(--tela);
-  padding: max(calc(var(--topo-h) + 12px), min(var(--topo-sol), var(--topo-conteudo))) 0 calc(var(--mar-h) + 24px);
+  padding: calc(var(--topo-h) + 20px) 0 calc(var(--mar-h) + 28px);
   background: var(--areia);
 }
 @supports (height: 100svh) { .hero { --tela: 100svh; } }
-.hero__cena { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero__sol {
-  position: absolute; left: 50%; bottom: calc(var(--mar-h) - .58 * var(--sol-r));
-  width: calc(2 * var(--sol-r)); height: calc(2 * var(--sol-r)); margin-left: calc(-1 * var(--sol-r));
-  border-radius: 50%; background: var(--sol-claro);
-}
-.mar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--mar-h); overflow: hidden; background: var(--azul-mare); }
-.mar__reflexo {
-  position: absolute; left: 50%; top: calc(.12 * var(--sol-r));
-  width: calc(1.672 * var(--sol-r)); height: calc(.12 * var(--sol-r)); margin-left: calc(-.836 * var(--sol-r));
-  background: var(--sol-claro); opacity: .92; clip-path: polygon(0 0, 100% 0, 91.5% 100%, 8.5% 100%);
-}
-.mar__reflexo--2 {
-  top: calc(.31 * var(--sol-r));
-  width: calc(1.2 * var(--sol-r)); height: calc(.07 * var(--sol-r)); margin-left: calc(-.6 * var(--sol-r));
-  clip-path: polygon(0 0, 100% 0, 86.3% 100%, 13.7% 100%);
-}
-@keyframes brilho { 50% { transform: scaleX(.94); opacity: .8; } }
+.mar { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: var(--mar-h); overflow: hidden; background: var(--azul-mare); pointer-events: none; }
 .mar__ondas {
   position: absolute; top: 0; bottom: 0; left: -100px; right: -100px;
   background: url("../img/padroes/onda-linha.svg") repeat 0 9px / 100px 60px;
@@ -228,19 +209,25 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; 
 @media (prefers-reduced-motion: no-preference) {
   .mar__ondas { animation: mar 9s linear infinite; }
   .mar__ondas--2 { animation-duration: 6s; }
-  .mar__reflexo { animation: brilho 5s ease-in-out infinite; }
-  .mar__reflexo--2 { animation-delay: -2.5s; }
-  .hero.is-fora .mar__ondas, .hero.is-fora .mar__reflexo { animation-play-state: paused; }
+  .hero.is-fora .mar__ondas { animation-play-state: paused; }
 }
 
 .hero__inner { display: flex; flex-direction: column; align-items: center; }
 /* Área de proteção: espaço livre >= altura do "O" do logo (~16% da largura) */
 .hero__logo { margin: 0 0 calc(var(--logo-w) * .16); }
 .hero__logo img { width: var(--logo-w); }
-.hero__assinatura { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.5rem); line-height: 1.2; letter-spacing: -.012em; }
+.hero__assinatura { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2rem); line-height: 1.2; letter-spacing: -.012em; }
 .hero__texto { max-width: 60ch; margin: 10px auto 28px; color: var(--texto-suave); font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); text-wrap: balance; }
-.hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
-.hero__status { margin-top: 18px; }
+.hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 18px; }
+/* Um botão só; "Como chegar" é um link simples, para não disputar com o logo */
+.hero__link {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 .4em; margin-bottom: 4px;
+  font-weight: 700; font-size: .9375rem; letter-spacing: .01em;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(14, 34, 56, .25);
+  transition: text-decoration-color .2s var(--ease);
+}
+.hero__link:hover { text-decoration-color: var(--luz); }
+.hero__status { margin-top: 14px; }
 
 /* ---------- Seções ---------- */
 .secao { position: relative; padding: clamp(84px, 10vw, 140px) 0; }
@@ -515,6 +502,7 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 }
 @media (max-width: 900px) {
   :root { --topo-h: 68px; }
+  .topo__inner { display: flex; }
   .topo__nav {
     position: fixed; top: calc(var(--topo-h) + 4px); left: 12px; right: 12px;
     flex-direction: column; align-items: stretch; gap: 2px; margin: 0; padding: 12px;
@@ -545,9 +533,6 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
 }
 @media (max-width: 560px) {
   .topo__cardapio { display: none; }
-  .hero { --sol-r: clamp(150px, 46vw, 260px); }
-  .hero__acoes { align-self: stretch; flex-wrap: nowrap; }
-  .hero__acoes .btn { flex: 1 1 0; min-width: 0; padding: 0 .8em; }
   .visite__acoes .btn { flex: 1 1 100%; }
   .valores { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; }
   .servico { padding: 22px 16px 24px; }
@@ -556,8 +541,4 @@ html:not(.js) [data-bg="manteiga"] { background: var(--manteiga); }
   .toldo { height: 60px; }
   .item__nome { font-size: 1.2rem; }
   .horarios__lista li { font-size: .9688rem; }
-}
-@media (max-width: 359px) {
-  .hero__acoes { flex-wrap: wrap; }
-  .hero__acoes .btn { flex-basis: 100%; }
 }

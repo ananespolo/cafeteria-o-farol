@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js" defer></script>
@@ -87,14 +87,9 @@
 
     <!-- Início -->
     <section class="hero" id="inicio" data-bg="areia" aria-label="Início">
-      <div class="hero__cena" aria-hidden="true">
-        <span class="hero__sol"></span>
-        <div class="mar">
-          <span class="mar__reflexo"></span>
-          <span class="mar__reflexo mar__reflexo--2"></span>
-          <span class="mar__ondas"></span>
-          <span class="mar__ondas mar__ondas--2"></span>
-        </div>
+      <div class="mar" aria-hidden="true">
+        <span class="mar__ondas"></span>
+        <span class="mar__ondas mar__ondas--2"></span>
       </div>
       <div class="hero__inner container">
         <h1 class="hero__logo" data-hero-logo>
@@ -104,7 +99,7 @@
         <p class="hero__texto">Cafés especiais, confeitaria artesanal e brunch no centro de Guaratuba.</p>
         <div class="hero__acoes">
           <a class="btn btn--luz" href="cardapio/" data-cardapio>Ver cardápio <span class="seta" aria-hidden="true">→</span></a>
-          <a class="btn" href="#visite">Como chegar</a>
+          <a class="hero__link" href="#visite">Como chegar</a>
         </div>
         <p class="status hero__status" data-status role="status">
           <span class="status__luz" aria-hidden="true"></span><span data-status-texto>Segunda a sábado, das 8h às 19h</span>
