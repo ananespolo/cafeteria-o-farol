@@ -182,25 +182,18 @@
       new IntersectionObserver(([e]) => topo.classList.toggle('mostra-logo', !e.isIntersecting), { rootMargin: `-${76}px 0px 0px 0px` }).observe(logoHero);
     } else if (topo) topo.classList.add('mostra-logo');
 
-    // A cor do fundo muda como a luz do dia, seção por seção
-    const CORES = {
-      areia: '#F5EEE2', 'areia-clara': '#FAF6EE', nevoa: '#E2EAF2', leite: '#F1E5D6', manteiga: '#FBE8C3'
-    };
-    const metaTema = $('meta[name="theme-color"]');
+    // Link do menu marcado conforme a seção que está no meio da tela
     const links = $$('.topo__nav a[href^="#"]');
     const porId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
     const ioSecoes = new IntersectionObserver((entradas) => {
       entradas.forEach((e) => {
         if (!e.isIntersecting) return;
-        const cor = CORES[e.target.dataset.bg] || CORES.areia;
-        document.body.style.backgroundColor = cor;
-        if (metaTema) metaTema.setAttribute('content', cor);
         links.forEach((l) => l.removeAttribute('aria-current'));
         const link = porId.get(e.target.id);
         if (link) link.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-50% 0px -50% 0px' });
-    $$('[data-bg]').forEach((s) => ioSecoes.observe(s));
+    $$('main > section[id]').forEach((s) => ioSecoes.observe(s));
 
     // Revelar ao rolar
     const revelar = $$('.revelar');
@@ -226,10 +219,7 @@
   const secaoHora = $('#hora-do-farol');
   const sol = $('[data-sol]');
   if (secaoHora && sol) {
-    const desenharSol = (q) => {
-      sol.setAttribute('transform', `translate(0 ${(q * 100).toFixed(1)})`);
-      secaoHora.style.setProperty('--por', q.toFixed(3));
-    };
+    const desenharSol = (q) => sol.setAttribute('transform', `translate(0 ${(q * 100).toFixed(1)})`);
     if (movimentoReduzido) desenharSol(0.45);
     else {
       let pendente = false;

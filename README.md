@@ -35,14 +35,23 @@ Os SVGs em `assets/img/` vieram do arquivo "O Farol — Identidade Visual" no Fi
 
 Na exportação, só os fundos dos quadros do Figma foram retirados e o enquadramento foi ajustado ao desenho. Os traços são os originais. O favicon e a imagem de compartilhamento (`assets/img/og-image.png`) foram gerados a partir desses SVGs.
 
+Os fundos seguem o manual: Areia onde a leitura é longa, Azul Farol para destacar, âmbar como luz, e os padrões em faixas e painéis.
+
 Onde cada coisa aparece:
 
-- Início: o mar (padrão Ondas, em Azul Maré) embaixo do logo
+- Início: só as linhas do padrão Ondas, em tom de areia sobre o próprio fundo, embaixo do logo
+- Pedidos: fundo Azul Farol com o botão âmbar, como o story do manual
 - A casa: foto da janela com o Selo colado; valores com o Sol pousado na linha
+- O que tem aqui: quadro Areia sobre as Ondas em Azul Maré, como o post "Bolo do dia"
 - Vitrine: toldo com as Listras do farol; bolo do dia sobre as Ondas, como no post do manual
-- Hora do Farol: o sol se põe atrás do mar; o Feixe de luz marca a contagem
+- Hora do Farol: fundo âmbar, como o post do manual; o sol se põe atrás do mar; o Feixe de luz marca a contagem, numa caixa Azul Farol
 - Rodapé: Faixas do pôr do sol e Ondas
 - Página do cardápio: Sóis bem de leve no fundo
+
+Títulos e botões:
+
+- Os títulos têm três tamanhos (`--t1`, `--t2` e `--t3` no CSS). O título da seção é sempre o maior; destaques dentro da seção usam o segundo; nomes de itens, o terceiro.
+- Os botões são pílulas lisas, sem borda grossa nem sombra: Azul Farol em fundo claro, âmbar em fundo escuro e contorno para a ação secundária.
 
 ## Google
 
@@ -74,7 +83,7 @@ O que só quem cuida das contas da cafeteria pode fazer:
 - `404.html`: página de erro
 - `sitemap.xml`: lista de páginas para o Google
 - `assets/css/style.css`: estilos e paleta da marca
-- `assets/js/main.js`: interações (status ao vivo, contagem da Hora do Farol, filtros da vitrine, cor do fundo ao rolar)
+- `assets/js/main.js`: interações (status ao vivo, contagem da Hora do Farol, filtros da vitrine, menu marcado conforme a seção)
 - `assets/img/`: logo, ícones, selos, grafismos, padrões, foto e imagem de compartilhamento
 
 Site estático, sem etapa de build: o que for enviado para a branch `main` vai ao ar pelo GitHub Pages em cerca de um minuto.

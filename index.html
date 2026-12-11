@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
 
   <script type="application/ld+json">
   {
@@ -82,13 +82,13 @@
         <a href="#a-casa">A casa</a>
         <a href="#vitrine">Vitrine</a>
         <a href="#hora-do-farol">Hora do Farol</a>
-        <a class="btn btn--luz topo__nav-cardapio" href="cardapio/" data-cardapio>Ver cardápio</a>
+        <a class="btn topo__nav-cardapio" href="cardapio/" data-cardapio>Ver cardápio</a>
       </nav>
       <div class="topo__acoes">
         <p class="status status--mini topo__status" data-status data-status-curto>
           <span class="status__luz" aria-hidden="true"></span><span data-status-texto>Horário</span>
         </p>
-        <a class="btn btn--luz btn--pequeno topo__pedido" href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Fazer pedido</a>
+        <a class="btn btn--pequeno topo__pedido" href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Fazer pedido</a>
         <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-botao>
           <span class="topo__menu-icone" aria-hidden="true"><span></span><span></span></span>
           <span class="topo__menu-texto">Menu</span>
@@ -100,7 +100,7 @@
   <main id="conteudo">
 
     <!-- Início -->
-    <section class="hero" id="inicio" data-bg="areia" aria-label="Início">
+    <section class="hero" id="inicio" aria-label="Início">
       <div class="mar" aria-hidden="true">
         <span class="mar__ondas"></span>
         <span class="mar__ondas mar__ondas--2"></span>
@@ -112,7 +112,7 @@
         <p class="hero__assinatura">Sempre uma luz acesa.</p>
         <p class="hero__texto">Cafeteria e confeitaria no centro de Guaratuba.</p>
         <div class="hero__acoes">
-          <a class="btn btn--luz" href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Pedir pelo WhatsApp <span class="seta" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://wa.me/message/LRYPQLJEQ4PVL1" target="_blank" rel="noopener">Pedir pelo WhatsApp <span class="seta" aria-hidden="true">↗</span></a>
           <a class="hero__link" href="cardapio/" data-cardapio>Ver cardápio</a>
         </div>
         <!-- O essencial logo na abertura: se está aberto, o horário e o endereço -->
@@ -129,19 +129,20 @@
     </section>
 
     <!-- Visite -->
-    <section class="secao visite" id="visite" data-bg="areia" aria-labelledby="titulo-visite">
+    <section class="secao visite" id="visite" aria-labelledby="titulo-visite">
       <div class="container visite__grade">
         <div class="visite__texto">
           <p class="sobrelinha revelar">Horário e endereço</p>
-          <h2 class="titulo-1 revelar" id="titulo-visite">A luz fica acesa na porta.</h2>
-          <p class="lead revelar" style="--atraso:.06s">A Cafeteria O Farol fica no centro de Guaratuba. A luminária âmbar acende enquanto o café está aberto: é só procurar a placa azul, entre a janela de atendimento e a porta.</p>
-          <address class="endereco revelar" style="--atraso:.1s">R. Cap. João Pedro, 158<br>Centro · Guaratuba, PR</address>
-          <div class="visite__acoes revelar" style="--atraso:.14s">
-            <a class="btn btn--luz" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Cap.%20Jo%C3%A3o%20Pedro%2C%20158%20-%20Centro%2C%20Guaratuba%20-%20PR" target="_blank" rel="noopener" data-mapa>Abrir no mapa <span class="seta" aria-hidden="true">↗</span></a>
-            <button class="btn" type="button" data-copiar="R. Cap. João Pedro, 158 - Centro, Guaratuba - PR">Copiar endereço</button>
+          <!-- O mais importante em maior: o endereço é o título, o horário vem logo abaixo -->
+          <h2 class="titulo-1 revelar" id="titulo-visite">R. Cap. João Pedro, 158</h2>
+          <p class="visite__bairro revelar" style="--atraso:.04s">Centro · Guaratuba, PR</p>
+          <p class="lead revelar" style="--atraso:.08s">A luz fica acesa na porta: a luminária âmbar acende enquanto o café está aberto. É só procurar a placa azul, entre a janela de atendimento e a porta.</p>
+          <div class="visite__acoes revelar" style="--atraso:.12s">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Cap.%20Jo%C3%A3o%20Pedro%2C%20158%20-%20Centro%2C%20Guaratuba%20-%20PR" target="_blank" rel="noopener" data-mapa>Abrir no mapa <span class="seta" aria-hidden="true">↗</span></a>
+            <button class="btn btn--contorno" type="button" data-copiar="R. Cap. João Pedro, 158 - Centro, Guaratuba - PR">Copiar endereço</button>
           </div>
-          <div class="horarios revelar" style="--atraso:.18s">
-            <h3 class="horarios__titulo">Horários</h3>
+          <div class="horarios revelar" style="--atraso:.16s">
+            <h3 class="horarios__titulo">Segunda a sábado, das 8h às 19h</h3>
             <ul class="horarios__lista">
               <li data-dia="1"><span>Segunda</span><span>8h às 19h</span></li>
               <li data-dia="2"><span>Terça</span><span>8h às 19h</span></li>
@@ -186,7 +187,7 @@
     </section>
 
     <!-- Pedidos -->
-    <section class="secao pedidos" id="pedidos" data-bg="nevoa" aria-labelledby="titulo-pedidos">
+    <section class="secao secao--farol pedidos" id="pedidos" aria-labelledby="titulo-pedidos">
       <div class="container pedidos__grade">
         <div class="pedidos__texto">
           <p class="sobrelinha revelar">Pedidos e contato</p>
@@ -216,7 +217,7 @@
     </section>
 
     <!-- A casa -->
-    <section class="secao casa" id="a-casa" data-bg="areia-clara">
+    <section class="secao casa" id="a-casa">
       <div class="container">
         <div class="casa__intro">
           <div class="revelar">
@@ -253,8 +254,9 @@
     </section>
 
     <!-- O que tem aqui -->
-    <section class="secao servicos" id="o-que-tem" data-bg="nevoa" aria-labelledby="titulo-servicos">
+    <section class="secao secao--mar servicos" id="o-que-tem" aria-labelledby="titulo-servicos">
       <div class="container">
+        <div class="quadro">
         <div class="secao__topo revelar">
           <div>
             <p class="sobrelinha">O que tem aqui</p>
@@ -272,11 +274,12 @@
           <li class="servico revelar" style="--atraso:.12s"><span class="servico__icone"><img src="assets/img/icones/tomada.svg" alt="" width="43" height="43"></span><h3>Tomada</h3><p>Para carregar o celular enquanto a conversa rende.</p></li>
           <li class="servico revelar" style="--atraso:.18s"><span class="servico__icone"><img src="assets/img/icones/fim-de-tarde.svg" alt="" width="51" height="32"></span><h3>Fim de tarde</h3><p>Hora do Farol: café coado + doce do dia, das 17h às 19h.</p></li>
         </ul>
+        </div>
       </div>
     </section>
 
     <!-- Vitrine -->
-    <section class="secao vitrine" id="vitrine" data-bg="leite" aria-labelledby="titulo-vitrine">
+    <section class="secao vitrine" id="vitrine" aria-labelledby="titulo-vitrine">
       <div class="toldo revelar" aria-hidden="true"></div>
       <div class="container">
         <div class="secao__topo vitrine__topo">
@@ -336,12 +339,11 @@
     </section>
 
     <!-- Hora do Farol -->
-    <section class="secao hora" id="hora-do-farol" data-bg="manteiga" aria-labelledby="titulo-hora">
-      <div class="hora__ceu" aria-hidden="true"></div>
+    <section class="secao secao--luz hora" id="hora-do-farol" aria-labelledby="titulo-hora">
       <div class="container hora__grade">
         <div class="hora__texto">
           <p class="sobrelinha revelar">O ritual da casa · 17h às 19h</p>
-          <h2 class="display revelar" id="titulo-hora">A luz acende no fim da tarde.</h2>
+          <h2 class="titulo-1 revelar" id="titulo-hora">A luz acende no fim da tarde.</h2>
           <p class="lead revelar" style="--atraso:.08s">Café coado + doce do dia, num horário fixo, de segunda a sábado. É quando o café mais recebe gente: quem sai do trabalho, quem vem do treino, quem passeia pelo centro depois da praia.</p>
           <div class="contagem revelar" data-contagem style="--atraso:.16s">
             <p class="contagem__rotulo" data-contagem-rotulo>Hora do Farol</p>
